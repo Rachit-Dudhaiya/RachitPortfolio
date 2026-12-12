@@ -1,40 +1,57 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import {
+  Code2,
+  Layout as LayoutIcon,
+  Server,
+  Database,
+  Smartphone,
+  Wrench,
+  ArrowUpRight,
+  MapPin,
+  GraduationCap,
+  Sparkles,
+} from 'lucide-react';
 import { projectsData, contactDetails } from '../data/projectsData';
 import { PaperStillLife } from '../components/PaperStillLife';
 import { TextLink } from '../components/TextLink';
 
+const fadeUp = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] } },
+};
+
 export const HomePage: React.FC = () => {
-  // Roles for dynamic typing animation
   const roles = [
-    'Creative Developer',
     'Full-Stack Developer',
-    'Flutter Mobile Engineer',
-    'Software Developer',
+    'Flutter Developer',
+    'Software Engineer',
+    'Creative Developer',
   ];
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
-  const [typingSpeed, setTypingSpeed] = useState(90);
+  const [typingSpeed, setTypingSpeed] = useState(85);
 
   useEffect(() => {
     const currentRole = roles[roleIndex];
-    let timeout: NodeJS.Timeout;
+    let timeout: ReturnType<typeof setTimeout>;
 
     if (!isDeleting && displayedText.length < currentRole.length) {
       timeout = setTimeout(() => {
         setDisplayedText(currentRole.slice(0, displayedText.length + 1));
-        setTypingSpeed(75 + Math.random() * 40);
+        setTypingSpeed(70 + Math.random() * 35);
       }, typingSpeed);
     } else if (!isDeleting && displayedText.length === currentRole.length) {
       timeout = setTimeout(() => {
         setIsDeleting(true);
-        setTypingSpeed(45);
-      }, 2200);
+        setTypingSpeed(40);
+      }, 2100);
     } else if (isDeleting && displayedText.length > 0) {
       timeout = setTimeout(() => {
         setDisplayedText(currentRole.slice(0, displayedText.length - 1));
-        setTypingSpeed(35);
+        setTypingSpeed(32);
       }, typingSpeed);
     } else if (isDeleting && displayedText.length === 0) {
       setIsDeleting(false);
@@ -55,51 +72,149 @@ export const HomePage: React.FC = () => {
 
   const featuredProjects = projectsData.slice(0, 3);
 
+  const skillGroups = [
+    {
+      title: 'Programming Languages',
+      icon: Code2,
+      items: [
+        { name: 'Python', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg' },
+        { name: 'Java', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg' },
+        { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg' },
+        { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg' },
+        { name: 'PHP', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg' },
+        { name: 'Dart', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original.svg' },
+        { name: 'C', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg' },
+        { name: 'C++', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg' },
+      ],
+    },
+    {
+      title: 'Frontend Development',
+      icon: LayoutIcon,
+      items: [
+        { name: 'React', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg' },
+        { name: 'HTML5', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg' },
+        { name: 'CSS3', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg' },
+        { name: 'Tailwind CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg' },
+        { name: 'Vite', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg' },
+        { name: 'Three.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/threejs/threejs-original.svg' },
+      ],
+    },
+    {
+      title: 'Backend Development',
+      icon: Server,
+      items: [
+        { name: 'Express.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg' },
+        { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg' },
+        { name: 'PHP', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg' },
+      ],
+    },
+    {
+      title: 'Database & Cloud',
+      icon: Database,
+      items: [
+        { name: 'Firebase', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg' },
+        { name: 'Supabase', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg' },
+        { name: 'MySQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg' },
+        { name: 'Vercel', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original.svg' },
+      ],
+    },
+    {
+      title: 'Mobile Development',
+      icon: Smartphone,
+      items: [
+        { name: 'Flutter', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg' },
+        { name: 'Dart', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original.svg' },
+        { name: 'Android Studio', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/androidstudio/androidstudio-original.svg' },
+      ],
+    },
+    {
+      title: 'Developer Tools',
+      icon: Wrench,
+      items: [
+        { name: 'Git', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg' },
+        { name: 'GitHub', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg' },
+        { name: 'VS Code', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg' },
+        { name: 'Figma', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg' },
+      ],
+    },
+  ];
+
+  const philosophyPillars = [
+    {
+      num: '01',
+      title: 'Practical Solutions',
+      desc: 'Software must solve authentic problems. I build features that simplify workflows, remove friction, and deliver tangible speed rather than chasing unnecessary bloat.',
+    },
+    {
+      num: '02',
+      title: 'Maintainable Code',
+      desc: 'Code is read far more often than it is written. I structure components cleanly, type strictly with TypeScript, and document architectural decisions.',
+    },
+    {
+      num: '03',
+      title: 'Continuous Learning',
+      desc: 'Technology evolves rapidly. I maintain a daily habit of building, testing modern frameworks, and sharpening systems fundamentals.',
+    },
+    {
+      num: '04',
+      title: 'Real-World Problem Solving',
+      desc: 'Great products emerge from genuine needs—built with deep respect for accessibility, responsive breakpoints, and sub-second load times.',
+    },
+  ];
+
   return (
     <div className="space-y-24 sm:space-y-32 py-6 sm:py-10">
       {/* =========================================================================
-          HERO SECTION — Typographic Presence + Dynamic Role + Paper Still-Life
+          HERO SECTION
       ========================================================================= */}
-      <section className="min-h-[72vh] flex flex-col justify-center">
+      <section className="min-h-[76vh] flex flex-col justify-center">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          {/* Left Column (7 cols): Hero Typography & Actions */}
-          <div className="lg:col-span-7 space-y-6">
-            {/* Main Typographic Headline */}
-            <div className="space-y-2">
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-pencil block">
-                Rajkot, Gujarat · 22.3039° N, 70.8022° E
-              </span>
-              <h1 className="text-[44px] sm:text-[62px] md:text-[70px] font-semibold leading-[0.98] tracking-tight text-ink">
-                RACHIT<span className="text-vermillion">.</span>
+          {/* Left Column (7 cols) */}
+          <motion.div
+            initial="hidden"
+            animate="visible"
+            variants={{
+              hidden: {},
+              visible: { transition: { staggerChildren: 0.08 } },
+            }}
+            className="lg:col-span-7 space-y-6"
+          >
+            {/* Oversized Expressive Typography + Serif Italic */}
+            <motion.div variants={fadeUp} className="space-y-2.5">
+              <p className="font-serif italic text-[24px] sm:text-[28px] text-pencil">
+                Hi, I&apos;m <span className="text-ink not-italic font-semibold">Rachit Dudhaiya</span>.
+              </p>
+              <h1 className="text-[38px] sm:text-[54px] md:text-[62px] font-semibold leading-[1.02] tracking-tight text-ink">
+                I Build Digital Experiences That Matter<span className="text-vermillion">.</span>
               </h1>
-              
-              {/* Dynamic Role Typing Reveal */}
-              <div className="flex items-center text-[22px] sm:text-[28px] md:text-[32px] font-medium text-pencil">
-                <span className="text-ink font-semibold">{displayedText}</span>
-                <span className="inline-block w-[3px] h-7 bg-vermillion ml-1.5 animate-pulse" />
+
+              {/* Animated Role Cycling */}
+              <div className="flex items-center text-[20px] sm:text-[24px] font-medium text-pencil pt-1">
+                <span className="text-vermillion font-semibold">{displayedText}</span>
+                <span className="inline-block w-[2.5px] h-6 bg-vermillion ml-1.5 animate-pulse" />
               </div>
-            </div>
+            </motion.div>
 
-            {/* Introduction Statement */}
-            <p className="font-serif italic text-[19px] sm:text-[22px] text-pencil leading-relaxed max-w-xl">
-              Building dependable web platforms, responsive client applications, and cross-platform mobile software with clean architecture and meticulous attention to craft.
-            </p>
+            {/* Compelling Intro */}
+            <motion.p variants={fadeUp} className="text-[19px] sm:text-[21px] text-pencil leading-relaxed max-w-xl">
+              Crafting fast, dependable web platforms, responsive client applications, and cross-platform mobile software with clean architecture and tactile craft.
+            </motion.p>
 
-            {/* CTAs: Primary, Secondary, Resume Download */}
-            <div className="flex flex-wrap items-center gap-4 pt-3">
+            {/* Primary & Secondary CTAs */}
+            <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-4 pt-2">
               <a
                 href="#featured-projects"
                 onClick={scrollToWork}
-                className="btn-solid text-sm"
+                className="btn-solid text-sm rounded-sm hover:-translate-y-0.5 transition-transform duration-200"
               >
-                Explore My Work ↓
+                Explore Projects ↓
               </a>
 
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-1.5 px-5 min-h-[44px] border border-ink bg-transparent text-ink font-medium text-sm hover:bg-paper-deep transition-colors"
+                className="inline-flex items-center gap-1.5 px-5 min-h-[44px] border border-ink bg-transparent text-ink font-medium text-sm rounded-sm hover:bg-paper-deep hover:-translate-y-0.5 transition-all duration-200"
               >
-                <span>Let's Connect</span>
+                <span>Contact Me</span>
                 <span>→</span>
               </Link>
 
@@ -108,139 +223,203 @@ export const HomePage: React.FC = () => {
                 download="Rachit_Dudhaiya_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono text-xs text-pencil hover:text-ink underline underline-offset-4 transition-colors px-2 py-2"
-                title="Download verified resume PDF"
+                className="inline-flex items-center gap-1 font-mono text-xs text-pencil hover:text-vermillion underline underline-offset-4 transition-colors px-2 py-2"
               >
-                <span>Download Resume (PDF)</span>
-                <span>↗</span>
+                <span>Resume (PDF)</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
-            </div>
+            </motion.div>
 
-            {/* Location & Status Line */}
-            <div className="pt-2 flex items-center gap-3 text-xs font-mono text-pencil border-t border-rule">
-              <span>B.Tech IT Student (2022–2026)</span>
+            {/* Social Links & Metadata */}
+            <motion.div
+              variants={fadeUp}
+              className="pt-3 flex flex-wrap items-center gap-4 text-xs font-mono text-pencil border-t border-rule"
+            >
+              <a
+                href={contactDetails.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-ink hover:text-vermillion transition-colors font-semibold"
+              >
+                <span>GitHub</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
               <span>·</span>
-              <span>R.K. University</span>
-              <span>·</span>
-              <span>3+ Years Hands-On Development</span>
-            </div>
-          </div>
+              <a
+                href={contactDetails.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-ink hover:text-vermillion transition-colors font-semibold"
+              >
+                <span>LinkedIn</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+              <span className="hidden sm:inline">·</span>
+              <span className="hidden sm:inline">Rajkot, Gujarat · 3+ Years Hands-On</span>
+            </motion.div>
+          </motion.div>
 
-          {/* Right Column (5 cols): 3D Tactile Paper Still-Life Scene */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+          {/* Right Column (5 cols): 3D Interactive Paper Still-Life */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
+            className="lg:col-span-5 flex justify-center lg:justify-end"
+          >
             <PaperStillLife />
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* =========================================================================
-          SECTION 1: SHORT INTRODUCTION ABOUT RACHIT (Below the Hero)
+          ABOUT SECTION
       ========================================================================= */}
-      <section className="border-t border-rule pt-16 sm:pt-20">
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-80px' }}
+        variants={fadeUp}
+        className="border-t border-rule pt-16 sm:pt-20"
+      >
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
           {/* Framed Portrait Photo */}
           <div className="md:col-span-4 flex justify-center md:justify-start">
-            <div className="relative group max-w-[260px] w-full">
-              {/* Paper Washi Tape Strip */}
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-24 h-5 bg-[#e8deca] opacity-85 rotate-[-2deg] border border-[#d2c5ae] shadow-xs z-10 pointer-events-none" />
-              
-              <div className="aspect-[3/4] border-2 border-paper-deep bg-paper p-2.5 shadow-md">
-                <div className="w-full h-full overflow-hidden border border-rule bg-paper-deep">
+            <div className="relative group max-w-[270px] w-full">
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-24 h-5 bg-[#e8deca] opacity-85 rotate-[-2deg] border border-rule shadow-xs z-10 pointer-events-none" />
+              <div className="aspect-[3/4] border-2 border-rule bg-paper-deep p-2.5 shadow-md rounded-sm">
+                <div className="w-full h-full overflow-hidden border border-rule bg-paper">
                   <img
                     src="/assets/rachit-profile.jpg"
-                    alt="Rachit Dudhaiya in black suit"
-                    className="w-full h-full object-cover object-top filter grayscale hover:grayscale-0 transition-all duration-300"
+                    alt="Rachit Dudhaiya"
+                    className="w-full h-full object-cover object-top filter grayscale group-hover:grayscale-0 group-hover:scale-[1.02] transition-all duration-300"
                     loading="lazy"
                   />
                 </div>
               </div>
-
-              <div className="mt-2 text-center">
-                <p className="font-sans font-medium text-xs text-ink">
-                  Rachit Dudhaiya
-                </p>
-                <p className="font-mono text-[10.5px] text-pencil">
-                  Rajkot, Gujarat · India
-                </p>
+              <div className="mt-2.5 text-center">
+                <p className="font-sans font-semibold text-xs text-ink">Rachit Dudhaiya</p>
+                <p className="font-mono text-[10.5px] text-pencil">Rajkot, Gujarat · India</p>
               </div>
             </div>
           </div>
 
-          {/* Personal Bio Narrative */}
-          <div className="md:col-span-8 space-y-4 max-w-xl">
-            <div className="flex items-center gap-2">
-              <span className="mono-label text-vermillion font-bold">// 01. INTRODUCTION</span>
+          {/* Bio + Info Cards */}
+          <div className="md:col-span-8 space-y-6">
+            <div>
+              <span className="mono-label text-vermillion font-bold block mb-1">// 01. ABOUT</span>
+              <h2 className="text-[26px] sm:text-[34px] font-semibold leading-tight text-ink">
+                Building ideas into reliable software products.
+              </h2>
             </div>
-            
-            <h2 className="text-[26px] sm:text-[32px] font-medium leading-tight text-ink">
-              Building ideas into reliable software products.
-            </h2>
 
             <p className="text-[17px] leading-relaxed text-ink">
-              I am an Information & Technology engineering student at R.K. University with over 3 years of hands-on experience designing and programming production software.
+              I am a B.Tech Information Technology student at R.K. University with 3+ years of hands-on experience designing and engineering production web platforms, client-side stores, and cross-platform Flutter applications.
             </p>
 
-            <p className="text-[17px] leading-relaxed text-ink">
-              Whether architecting high-converting real estate portals with sub-second filtering, engineering mobile apps for classroom attendance in Flutter, or building client-side e-commerce stores, I focus on performance, maintainable codebases, and seamless user experiences.
-            </p>
+            {/* Info Cards: Education, Location, Interests */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
+              <div className="p-4 bg-paper-deep border border-rule rounded-sm space-y-1">
+                <GraduationCap className="w-4 h-4 text-vermillion mb-1" />
+                <span className="mono-label block text-[10px]">Education</span>
+                <p className="text-xs font-semibold text-ink">B.Tech IT (2022–2026)</p>
+                <p className="text-[11px] text-pencil">R.K. University · 8.10 CGPA</p>
+              </div>
+              <div className="p-4 bg-paper-deep border border-rule rounded-sm space-y-1">
+                <MapPin className="w-4 h-4 text-vermillion mb-1" />
+                <span className="mono-label block text-[10px]">Location</span>
+                <p className="text-xs font-semibold text-ink">Rajkot, Gujarat</p>
+                <p className="text-[11px] text-pencil">India · IST (UTC+5:30)</p>
+              </div>
+              <div className="p-4 bg-paper-deep border border-rule rounded-sm space-y-1">
+                <Sparkles className="w-4 h-4 text-vermillion mb-1" />
+                <span className="mono-label block text-[10px]">Interests</span>
+                <p className="text-xs font-semibold text-ink">Full-Stack &amp; Mobile</p>
+                <p className="text-[11px] text-pencil">System Design &amp; Cloud</p>
+              </div>
+            </div>
 
-            <div className="pt-2 flex items-center gap-4">
-              <Link to="/about" className="text-link text-[15px] font-medium">
-                Read full journey, education & tech stack →
+            <div className="pt-1 flex flex-wrap items-center gap-4 text-sm font-mono">
+              <Link to="/about" className="text-link font-medium">
+                Full journey &amp; timeline →
               </Link>
+              <span className="text-rule">·</span>
+              <a
+                href={contactDetails.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-pencil hover:text-ink underline underline-offset-4"
+              >
+                GitHub ↗
+              </a>
+              <a
+                href={contactDetails.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-pencil hover:text-ink underline underline-offset-4"
+              >
+                LinkedIn ↗
+              </a>
+              <a
+                href="/assets/Rachit_Dudhaiya_Resume.pdf"
+                download="Rachit_Dudhaiya_Resume.pdf"
+                className="text-pencil hover:text-ink underline underline-offset-4"
+              >
+                Resume ↓
+              </a>
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* =========================================================================
-          SECTION 2: SELECTED PROJECTS PREVIEW (Featuring Top 3 Projects)
+          SELECTED PROJECTS PREVIEW
       ========================================================================= */}
-      <section id="featured-projects" className="border-t border-rule pt-16 sm:pt-20 scroll-mt-10">
+      <motion.section
+        id="featured-projects"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-80px' }}
+        variants={fadeUp}
+        className="border-t border-rule pt-16 sm:pt-20 scroll-mt-16"
+      >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <span className="mono-label text-vermillion font-bold block mb-1">
-              // 02. SELECTED WORK
-            </span>
-            <h2 className="text-[28px] sm:text-[36px] font-medium text-ink">
+            <span className="mono-label text-vermillion font-bold block mb-1">// 02. SELECTED WORK</span>
+            <h2 className="text-[28px] sm:text-[36px] font-semibold text-ink">
               Featured Projects
             </h2>
             <p className="text-pencil text-[15px] mt-1">
-              Selected production applications deployed and actively running.
+              Production applications with real deployments, clean architecture, and verified repositories.
             </p>
           </div>
 
           <Link
             to="/projects"
-            className="btn-solid text-xs py-2 px-4 whitespace-nowrap self-start sm:self-auto"
+            className="btn-solid text-xs py-2 px-4 rounded-sm whitespace-nowrap self-start sm:self-auto"
           >
-            <span>Open Sketchbook Journal (5)</span>
-            <span>→</span>
+            Open Sketchbook Journal (5) →
           </Link>
         </div>
 
-        {/* 3 Featured Project Editorial Cards */}
         <div className="space-y-12">
           {featuredProjects.map((project, idx) => (
-            <article
+            <motion.article
               key={project.slug}
-              className="border border-rule bg-paper p-6 sm:p-8 hover:border-ink transition-colors duration-200 shadow-xs"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.5, delay: idx * 0.08 }}
+              className="border border-rule bg-paper-deep/65 p-6 sm:p-8 rounded-sm hover:border-vermillion/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                {/* Left (6 cols): Metadata, Description, Decisions */}
-                <div className="lg:col-span-6 space-y-4">
+                {/* Asymmetrical Left/Right alternation on desktop */}
+                <div className={`lg:col-span-6 space-y-4 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs font-bold text-vermillion">
-                      0{idx + 1}
-                    </span>
+                    <span className="font-mono text-xs font-bold text-vermillion">0{idx + 1}</span>
                     <span className="text-rule select-none">/</span>
-                    <span className="mono-label text-pencil">
-                      {project.category}
-                    </span>
+                    <span className="mono-label text-pencil">{project.category}</span>
                     <span className="text-rule select-none">·</span>
-                    <span className="mono-label text-pencil">
-                      {project.year}
-                    </span>
+                    <span className="mono-label text-pencil">{project.year}</span>
                   </div>
 
                   <h3 className="text-[24px] sm:text-[30px] font-semibold text-ink leading-tight">
@@ -251,28 +430,28 @@ export const HomePage: React.FC = () => {
                     {project.oneLiner}
                   </p>
 
-                  {/* Highlight sticky note */}
-                  <div className="p-3 bg-paper-deep border-l-2 border-vermillion font-sans text-xs text-ink">
+                  {/* Main Engineering Challenge */}
+                  <div className="p-3.5 bg-paper border-l-2 border-vermillion font-sans text-xs text-ink rounded-r-sm">
                     <span className="font-mono text-[10px] uppercase font-bold text-pencil block mb-0.5">
-                      Key Engineering Outcome:
+                      Engineering Challenge:
                     </span>
-                    {project.highlightPhrase}
+                    {project.problem[0]}
                   </div>
 
-                  {/* Technology Tags */}
+                  {/* Technology Stack */}
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {project.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="px-2 py-0.5 bg-paper-deep border border-rule font-mono text-[11px] text-ink"
+                        className="px-2.5 py-0.5 bg-paper border border-rule font-mono text-[11px] text-ink rounded-xs"
                       >
                         {tech}
                       </span>
                     ))}
                   </div>
 
-                  {/* Links */}
-                  <div className="pt-2 flex items-center gap-4 font-mono text-xs font-bold">
+                  {/* Working Links */}
+                  <div className="pt-2 flex flex-wrap items-center gap-4 font-mono text-xs font-bold">
                     {project.liveUrl && (
                       <a
                         href={project.liveUrl}
@@ -281,7 +460,7 @@ export const HomePage: React.FC = () => {
                         className="inline-flex items-center gap-1 text-ink hover:text-vermillion underline decoration-1 underline-offset-4"
                       >
                         <span>Live Demo</span>
-                        <span>↗</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
                     )}
                     {project.githubUrl && (
@@ -292,157 +471,111 @@ export const HomePage: React.FC = () => {
                         className="inline-flex items-center gap-1 text-pencil hover:text-ink underline decoration-1 underline-offset-4"
                       >
                         <span>Source Code</span>
-                        <span>↗</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
                     )}
                     <Link
                       to="/projects"
-                      className="inline-flex items-center gap-1 text-pencil hover:text-ink ml-auto"
+                      className="inline-flex items-center gap-1 text-pencil hover:text-vermillion ml-auto"
                     >
-                      <span>In Journal Spread 0{idx + 1}</span>
-                      <span>→</span>
+                      <span>In Journal Spread 0{idx + 1} →</span>
                     </Link>
                   </div>
                 </div>
 
-                {/* Right (6 cols): Large Mounted Real Screenshot */}
-                <div className="lg:col-span-6">
-                  <div className="relative group bg-white p-2.5 shadow-sm border border-rule">
-                    {/* Washi tape accents */}
-                    <div className="absolute -top-2.5 -left-2.5 w-12 h-4 bg-[#e8deca] border border-[#d2c5ae] opacity-80 rotate-[-20deg] shadow-xs pointer-events-none" />
-                    <div className="absolute -top-2.5 -right-2.5 w-12 h-4 bg-[#e8deca] border border-[#d2c5ae] opacity-80 rotate-[20deg] shadow-xs pointer-events-none" />
-                    
-                    <div className="aspect-[16/10] overflow-hidden bg-paper-deep border border-rule">
+                {/* Large Project Screenshot */}
+                <div className={`lg:col-span-6 ${idx % 2 === 1 ? 'lg:order-1' : ''}`}>
+                  <div className="relative group bg-white p-2.5 shadow-sm border border-rule rounded-sm">
+                    <div className="aspect-[16/10] overflow-hidden bg-paper border border-rule">
                       <img
                         src={project.image}
                         alt={`${project.title} interface preview`}
-                        className="w-full h-full object-cover object-top hover:scale-[1.02] transition-transform duration-300"
+                        className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
                         loading="lazy"
                       />
                     </div>
-
                     <p className="font-hand text-xs sm:text-sm text-pencil mt-2 text-center">
                       {project.imageCaption}
                     </p>
                   </div>
                 </div>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
-
-        {/* View All Projects Action Card */}
-        <div className="mt-8 p-6 bg-paper-deep border border-rule flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <p className="font-medium text-ink text-base">
-              Explore all 5 documented projects in the physical journal
-            </p>
-            <p className="text-pencil text-xs font-mono mt-0.5">
-              Includes School Management ERP & Ripal Design Architecture Portals with page-turn interaction.
-            </p>
-          </div>
-          <Link to="/projects" className="btn-solid text-xs py-2.5 px-4 whitespace-nowrap">
-            Open Interactive Sketchbook →
-          </Link>
-        </div>
-      </section>
+      </motion.section>
 
       {/* =========================================================================
-          SECTION 3: TECHNOLOGIES & SKILLS OVERVIEW (Categorized Matrix)
+          INTERACTIVE SKILLS SECTION (6 Groups with Icons)
       ========================================================================= */}
-      <section className="border-t border-rule pt-16 sm:pt-20">
-        <div className="max-w-2xl mb-8">
-          <span className="mono-label text-vermillion font-bold block mb-1">
-            // 03. TECHNICAL CAPABILITIES
-          </span>
-          <h2 className="text-[28px] sm:text-[34px] font-medium text-ink">
-            Technologies & Stack
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-80px' }}
+        variants={fadeUp}
+        className="border-t border-rule pt-16 sm:pt-20"
+      >
+        <div className="max-w-2xl mb-10">
+          <span className="mono-label text-vermillion font-bold block mb-1">// 03. TECHNICAL STACK</span>
+          <h2 className="text-[28px] sm:text-[34px] font-semibold text-ink">
+            Technologies &amp; Capabilities
           </h2>
-          <p className="text-pencil text-[15px] mt-1">
-            Tools, languages, and frameworks applied across production repositories.
+          <p className="text-pencil text-[17px] sm:text-[18px] mt-1.5">
+            Languages, frameworks, databases, and tools used across production software.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {/* Group 1: Coding Languages */}
-          <div className="p-5 bg-paper border border-rule space-y-3">
-            <span className="font-mono text-xs uppercase font-bold text-vermillion block">
-              Languages
-            </span>
-            <div className="flex flex-wrap gap-1.5">
-              {['Python', 'Java', 'JavaScript', 'TypeScript', 'PHP', 'Dart', 'C', 'C++'].map((lang) => (
-                <span
-                  key={lang}
-                  className="px-2 py-1 bg-paper-deep border border-rule font-mono text-xs text-ink font-medium"
-                >
-                  {lang}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Group 2: Frontend */}
-          <div className="p-5 bg-paper border border-rule space-y-3">
-            <span className="font-mono text-xs uppercase font-bold text-vermillion block">
-              Frontend
-            </span>
-            <div className="flex flex-wrap gap-1.5">
-              {['React', 'HTML5', 'CSS3', 'Tailwind CSS', 'Vite', 'Three.js'].map((fe) => (
-                <span
-                  key={fe}
-                  className="px-2 py-1 bg-paper-deep border border-rule font-mono text-xs text-ink font-medium"
-                >
-                  {fe}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Group 3: Backend & Database */}
-          <div className="p-5 bg-paper border border-rule space-y-3">
-            <span className="font-mono text-xs uppercase font-bold text-vermillion block">
-              Backend & Cloud
-            </span>
-            <div className="flex flex-wrap gap-1.5">
-              {['Firebase', 'Supabase', 'MySQL', 'Express.js', 'REST APIs'].map((be) => (
-                <span
-                  key={be}
-                  className="px-2 py-1 bg-paper-deep border border-rule font-mono text-xs text-ink font-medium"
-                >
-                  {be}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Group 4: Mobile & Tools */}
-          <div className="p-5 bg-paper border border-rule space-y-3">
-            <span className="font-mono text-xs uppercase font-bold text-vermillion block">
-              Mobile & DevOps
-            </span>
-            <div className="flex flex-wrap gap-1.5">
-              {['Flutter', 'Android Studio', 'Git', 'GitHub', 'Vercel', 'Figma'].map((tool) => (
-                <span
-                  key={tool}
-                  className="px-2 py-1 bg-paper-deep border border-rule font-mono text-xs text-ink font-medium"
-                >
-                  {tool}
-                </span>
-              ))}
-            </div>
-          </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {skillGroups.map((group) => {
+            const Icon = group.icon;
+            return (
+              <div
+                key={group.title}
+                className="p-6 bg-paper-deep/65 border border-rule rounded-sm hover:border-vermillion/60 hover:-translate-y-0.5 transition-all duration-200 space-y-4"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 bg-paper border border-rule rounded-sm text-vermillion">
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <h2 className="font-sans font-semibold text-[20px] sm:text-[22px] leading-snug text-ink">
+                    {group.title}
+                  </h2>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <span
+                      key={item.name}
+                      className="inline-flex items-center gap-2 px-2.5 py-1.5 bg-paper border border-rule font-mono text-xs text-ink font-medium rounded-xs hover:border-ink hover:bg-white/60 transition-all"
+                    >
+                      <img
+                        src={item.icon}
+                        alt={item.name}
+                        className="w-4 h-4 object-contain shrink-0"
+                        loading="lazy"
+                      />
+                      <span>{item.name}</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
         </div>
-      </section>
+      </motion.section>
 
       {/* =========================================================================
-          SECTION 4: DEVELOPMENT PHILOSOPHY (3 Core Pillars)
+          DEVELOPMENT PHILOSOPHY (4 Distinct Cards)
       ========================================================================= */}
-      <section className="border-t border-rule pt-16 sm:pt-20">
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-80px' }}
+        variants={fadeUp}
+        className="border-t border-rule pt-16 sm:pt-20"
+      >
         <div className="max-w-2xl mb-10">
-          <span className="mono-label text-vermillion font-bold block mb-1">
-            // 04. APPROACH & MINDSET
-          </span>
-          <h2 className="text-[28px] sm:text-[34px] font-medium text-ink">
+          <span className="mono-label text-vermillion font-bold block mb-1">// 04. APPROACH &amp; MINDSET</span>
+          <h2 className="text-[28px] sm:text-[34px] font-semibold text-ink">
             Development Philosophy
           </h2>
           <p className="text-pencil text-[15px] mt-1">
@@ -450,64 +583,48 @@ export const HomePage: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-6 bg-paper border border-rule space-y-3">
-            <span className="font-mono text-xs font-bold text-vermillion block">
-              01 / PRACTICAL SOLUTIONS
-            </span>
-            <h3 className="font-sans font-semibold text-lg text-ink">
-              Real Utility over Artificial Complexity
-            </h3>
-            <p className="text-sm text-pencil leading-relaxed">
-              Software must solve authentic problems. I build features that simplify workflows, remove friction, and deliver tangible speed rather than chasing unnecessary bloat.
-            </p>
-          </div>
-
-          <div className="p-6 bg-paper border border-rule space-y-3">
-            <span className="font-mono text-xs font-bold text-vermillion block">
-              02 / MAINTAINABLE CODE
-            </span>
-            <h3 className="font-sans font-semibold text-lg text-ink">
-              Clean, Scalable Architecture
-            </h3>
-            <p className="text-sm text-pencil leading-relaxed">
-              Code is read ten times more often than it is written. I structure components cleanly, type strictly with TypeScript, and document architectural decisions directly.
-            </p>
-          </div>
-
-          <div className="p-6 bg-paper border border-rule space-y-3">
-            <span className="font-mono text-xs font-bold text-vermillion block">
-              03 / CONTINUOUS REFINEMENT
-            </span>
-            <h3 className="font-sans font-semibold text-lg text-ink">
-              Relentless Learning & Polish
-            </h3>
-            <p className="text-sm text-pencil leading-relaxed">
-              Great software lives in the details: keyboard accessibility, responsive breakpoints, tactile feedback, and sub-second load times that respect user attention.
-            </p>
-          </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {philosophyPillars.map((pillar) => (
+            <div
+              key={pillar.num}
+              className="p-6 bg-paper-deep/65 border border-rule rounded-sm hover:border-ink hover:-translate-y-0.5 transition-all duration-200 space-y-2.5"
+            >
+              <span className="font-mono text-xs font-bold text-vermillion block">
+                {pillar.num} / {pillar.title.toUpperCase()}
+              </span>
+              <h3 className="font-sans font-semibold text-lg text-ink">
+                {pillar.title}
+              </h3>
+              <p className="text-sm text-pencil leading-relaxed">
+                {pillar.desc}
+              </p>
+            </div>
+          ))}
         </div>
-      </section>
+      </motion.section>
 
       {/* =========================================================================
-          SECTION 5: CONTACT CALL TO ACTION BANNER
+          CONTACT CTA BANNER
       ========================================================================= */}
-      <section className="border-t border-rule pt-16 sm:pt-20">
-        <div className="p-8 sm:p-12 bg-paper-deep border border-rule relative overflow-hidden">
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-60px' }}
+        variants={fadeUp}
+        className="border-t border-rule pt-16 sm:pt-20"
+      >
+        <div className="p-8 sm:p-12 bg-paper-deep border border-rule rounded-sm">
           <div className="max-w-2xl space-y-4">
-            <span className="mono-label text-vermillion font-bold block">
-              // 05. NEXT STEPS
-            </span>
+            <span className="mono-label text-vermillion font-bold block">// 05. NEXT STEPS</span>
             <h2 className="text-[30px] sm:text-[42px] font-semibold text-ink leading-tight">
-              Have an idea? Let's build something meaningful together.
+              Have an idea? Let&apos;s build something meaningful.
             </h2>
             <p className="text-[17px] text-pencil leading-relaxed">
-              I am actively available for software developer roles, engineering internships, and select freelance client contracts.
+              Open to software developer roles, engineering internships, and select client projects.
             </p>
-
-            <div className="flex flex-wrap items-center gap-4 pt-4">
-              <Link to="/contact" className="btn-solid text-sm">
-                Get in Touch →
+            <div className="flex flex-wrap items-center gap-4 pt-3">
+              <Link to="/contact" className="btn-solid text-sm rounded-sm">
+                Contact Me →
               </Link>
               <a
                 href={`mailto:${contactDetails.email}`}
@@ -518,13 +635,11 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
-      {/* Quick Links Footer Row */}
+      {/* Quick Links Row */}
       <section className="border-t border-rule pt-8 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-pencil">
-        <div>
-          <span>RAJ_IN // 22.3039° N, 70.8022° E</span>
-        </div>
+        <div>RAJ_IN // 22.3039° N, 70.8022° E</div>
         <div className="flex gap-4">
           <TextLink href={contactDetails.github} external>GitHub ↗</TextLink>
           <TextLink href={contactDetails.linkedin} external>LinkedIn ↗</TextLink>

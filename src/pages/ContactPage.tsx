@@ -5,8 +5,6 @@ export const ContactPage: React.FC = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    projectType: 'Web Application',
-    budgetRange: 'Flexible',
     message: '',
   });
 
@@ -14,22 +12,6 @@ export const ContactPage: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
-
-  const projectTypes = [
-    'Web Application',
-    'Mobile App (Flutter)',
-    'Real Estate Portal',
-    'Full-Stack System',
-    'Technical Consultation',
-  ];
-
-  const budgetRanges = [
-    'Flexible',
-    '< ₹25,000',
-    '₹25,000 – ₹50,000',
-    '₹50,000 – ₹1,00,000',
-    '₹1,00,000+',
-  ];
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(contactDetails.email);
@@ -58,10 +40,10 @@ export const ContactPage: React.FC = () => {
       setSubmitted(true);
 
       const subject = encodeURIComponent(
-        `[${formData.projectType}] Project Inquiry from ${formData.name}`
+        `Project Inquiry from ${formData.name}`
       );
       const body = encodeURIComponent(
-        `Name: ${formData.name}\nEmail: ${formData.email}\nProject Type: ${formData.projectType}\nBudget Range: ${formData.budgetRange}\n\nProject Scope:\n${formData.message}\n\n---\nSent via Rachit's Portfolio Contact Form`
+        `Name: ${formData.name}\nEmail: ${formData.email}\n\nProject Scope:\n${formData.message}\n\n---\nSent via Rachit's Portfolio Contact Form`
       );
 
       // Open mail client with pre-filled content
@@ -214,7 +196,7 @@ export const ContactPage: React.FC = () => {
                   Thank You, {formData.name}!
                 </h3>
                 <p className="text-sm text-pencil max-w-md mx-auto leading-relaxed">
-                  Your project scope for <strong className="text-ink">{formData.projectType}</strong> has been prepared. Your email client will open with all details populated for <strong>{contactDetails.email}</strong>.
+                  Your message has been prepared. Your email client will open with all details populated for <strong>{contactDetails.email}</strong>.
                 </p>
                 <div className="pt-2">
                   <button
@@ -236,8 +218,8 @@ export const ContactPage: React.FC = () => {
 
                 {/* Field 1: Full Name */}
                 <div className="space-y-1.5">
-                  <label htmlFor="name" className="mono-label block text-ink font-medium">
-                    Your Full Name <span className="text-vermillion">*</span>
+                  <label htmlFor="name" className="mono-label block text-ink font-bold">
+                    Your Full Name
                   </label>
                   <input
                     id="name"
@@ -245,15 +227,15 @@ export const ContactPage: React.FC = () => {
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g. Alex Sharma"
+                    placeholder="Enter your name"
                     className="form-input"
                   />
                 </div>
 
                 {/* Field 2: Email Address */}
                 <div className="space-y-1.5">
-                  <label htmlFor="email" className="mono-label block text-ink font-medium">
-                    Your Email Address <span className="text-vermillion">*</span>
+                  <label htmlFor="email" className="mono-label block text-ink font-bold">
+                    Your Email Address
                   </label>
                   <input
                     id="email"
@@ -261,67 +243,15 @@ export const ContactPage: React.FC = () => {
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="e.g. alex@company.com"
+                    placeholder="Enter your email"
                     className="form-input"
                   />
                 </div>
 
-                {/* Field 3: Project Type (Interactive Pills) */}
-                <div className="space-y-2">
-                  <label className="mono-label block text-ink font-medium">
-                    Project Type
-                  </label>
-                  <div className="flex flex-wrap gap-2">
-                    {projectTypes.map((type) => {
-                      const isSelected = formData.projectType === type;
-                      return (
-                        <button
-                          key={type}
-                          type="button"
-                          onClick={() => setFormData({ ...formData, projectType: type })}
-                          className={`px-3 py-1.5 font-mono text-xs border transition-colors cursor-pointer ${
-                            isSelected
-                              ? 'bg-ink text-paper border-ink font-bold shadow-xs'
-                              : 'bg-paper-deep text-pencil border-rule hover:text-ink hover:border-ink'
-                          }`}
-                        >
-                          {type}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Field 4: Budget Range (Interactive Pills) */}
-                <div className="space-y-2">
-                  <label className="mono-label block text-ink font-medium">
-                    Budget Range
-                  </label>
-                  <div className="flex flex-wrap gap-2">
-                    {budgetRanges.map((range) => {
-                      const isSelected = formData.budgetRange === range;
-                      return (
-                        <button
-                          key={range}
-                          type="button"
-                          onClick={() => setFormData({ ...formData, budgetRange: range })}
-                          className={`px-3 py-1.5 font-mono text-xs border transition-colors cursor-pointer ${
-                            isSelected
-                              ? 'bg-ink text-paper border-ink font-bold shadow-xs'
-                              : 'bg-paper-deep text-pencil border-rule hover:text-ink hover:border-ink'
-                          }`}
-                        >
-                          {range}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Field 5: Project Description */}
+                {/* Field 3: Project Description */}
                 <div className="space-y-1.5">
-                  <label htmlFor="message" className="mono-label block text-ink font-medium">
-                    Project Scope & Details <span className="text-vermillion">*</span>
+                  <label htmlFor="message" className="mono-label block text-ink font-bold">
+                    Message
                   </label>
                   <textarea
                     id="message"

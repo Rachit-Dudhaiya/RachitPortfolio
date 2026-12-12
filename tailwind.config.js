@@ -9,15 +9,16 @@ export default {
       colors: {
         paper: {
           DEFAULT: '#F3EEE3',
-          deep: '#E8E1D2',
+          deep: '#EAE2D5',
         },
-        desk: '#DCD3C2',
+        desk: '#F3EEE3',
         ink: {
-          DEFAULT: '#1B1A16',
+          DEFAULT: '#1C1B18',
         },
-        pencil: '#6E6B61',
-        rule: '#D5CDBC',
-        vermillion: '#C8452D',
+        pencil: '#77736B',
+        rule: '#D4C9B8',
+        vermillion: '#D94B2B',
+        accent: '#D94B2B',
         blueprint: '#2B4C8C',
       },
       fontFamily: {
