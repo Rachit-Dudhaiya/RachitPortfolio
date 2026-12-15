@@ -8,23 +8,32 @@ export default {
     extend: {
       colors: {
         paper: {
-          DEFAULT: '#F3EEE3',
-          deep: '#EAE2D5',
+          DEFAULT: '#f3eee3',
+          deep: '#f0e6d5',
         },
-        desk: '#F3EEE3',
+        linen: {
+          soft: '#e7e0d5',
+          alt: '#e7e3dc',
+        },
+        dust: {
+          DEFAULT: '#e2ddd5',
+          muted: '#e5e0d9',
+        },
+        desk: '#f3eee3',
         ink: {
-          DEFAULT: '#1C1B18',
+          DEFAULT: '#181715',
         },
-        pencil: '#77736B',
-        rule: '#D4C9B8',
-        vermillion: '#D94B2B',
-        accent: '#D94B2B',
+        pencil: '#656159',
+        rule: '#e2ddd5',
+        vermillion: '#B55436',
+        accent: '#B55436',
         blueprint: '#2B4C8C',
       },
       fontFamily: {
-        sans: ['"Inter Tight"', 'system-ui', '-apple-system', 'sans-serif'],
-        serif: ['"Source Serif 4"', 'Georgia', 'serif'],
-        hand: ['"Caveat"', 'cursive'],
+        display: ['"Syne"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        hand: ['"Instrument Serif"', 'Georgia', 'serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       maxWidth: {
@@ -32,18 +41,18 @@ export default {
         book: '1180px',
       },
       borderRadius: {
-        DEFAULT: '0px',
-        input: '2px',
-        pill: '999px',
+        DEFAULT: '6px',
+        input: '8px',
+        card: '14px',
+        pill: '9999px',
       },
       boxShadow: {
-        desk: '0 20px 48px -12px rgba(27, 26, 22, 0.16)',
-        page: '0 4px 20px -2px rgba(27, 26, 22, 0.08)',
-        gutter: 'inset 24px 0 32px -16px rgba(27, 26, 22, 0.12)',
-        figure: '0 18px 40px -20px rgba(0, 0, 0, 0.22)',
+        desk: '0 20px 48px -16px rgba(24, 23, 21, 0.08)',
+        page: '0 6px 24px -4px rgba(24, 23, 21, 0.06)',
+        figure: '0 18px 40px -20px rgba(24, 23, 21, 0.14)',
       },
       transitionDuration: {
-        micro: '120ms',
+        micro: '140ms',
         standard: '240ms',
         nav: '420ms',
         entrance: '520ms',
@@ -58,4 +67,4 @@ export default {
     },
   },
   plugins: [],
-}
+};

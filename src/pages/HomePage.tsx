@@ -13,9 +13,11 @@ import {
   GraduationCap,
   Sparkles,
 } from 'lucide-react';
-import { projectsData, contactDetails } from '../data/projectsData';
+import { contactDetails } from '../data/projectsData';
+import { useProjects } from '../hooks/useProjects';
 import { PaperStillLife } from '../components/PaperStillLife';
 import { TextLink } from '../components/TextLink';
+import { ImageLightbox } from '../components/ImageLightbox';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -70,7 +72,13 @@ export const HomePage: React.FC = () => {
     }
   };
 
-  const featuredProjects = projectsData.slice(0, 3);
+  const { projects } = useProjects();
+  const featuredProjects = projects.slice(0, 3);
+  const [activeLightbox, setActiveLightbox] = useState<{
+    src: string;
+    alt: string;
+    caption?: string;
+  } | null>(null);
 
   const skillGroups = [
     {
@@ -164,6 +172,14 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="space-y-24 sm:space-y-32 py-6 sm:py-10">
+      {activeLightbox && (
+        <ImageLightbox
+          src={activeLightbox.src}
+          alt={activeLightbox.alt}
+          caption={activeLightbox.caption}
+          onClose={() => setActiveLightbox(null)}
+        />
+      )}
       {/* =========================================================================
           HERO SECTION
       ========================================================================= */}
@@ -212,7 +228,7 @@ export const HomePage: React.FC = () => {
 
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-1.5 px-5 min-h-[44px] border border-ink bg-transparent text-ink font-medium text-sm rounded-sm hover:bg-paper-deep hover:-translate-y-0.5 transition-all duration-200"
+                className="inline-flex items-center gap-1.5 px-5 min-h-[42px] rounded-full border border-rule bg-paper-deep text-ink font-medium text-sm hover:border-ink hover:-translate-y-0.5 transition-all duration-200"
               >
                 <span>Contact Me</span>
                 <span>→</span>
@@ -277,7 +293,7 @@ export const HomePage: React.FC = () => {
       <motion.section
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, margin: '-80px' }}
+        viewport={{ once: true, amount: 0.05 }}
         variants={fadeUp}
         className="border-t border-rule pt-16 sm:pt-20"
       >
@@ -318,19 +334,19 @@ export const HomePage: React.FC = () => {
 
             {/* Info Cards: Education, Location, Interests */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
-              <div className="p-4 bg-paper-deep border border-rule rounded-sm space-y-1">
+              <div className="p-4 bg-paper-deep border border-rule rounded-[12px] space-y-1 hover:border-ink/40 transition-colors">
                 <GraduationCap className="w-4 h-4 text-vermillion mb-1" />
                 <span className="mono-label block text-[10px]">Education</span>
                 <p className="text-xs font-semibold text-ink">B.Tech IT (2022–2026)</p>
                 <p className="text-[11px] text-pencil">R.K. University · 8.10 CGPA</p>
               </div>
-              <div className="p-4 bg-paper-deep border border-rule rounded-sm space-y-1">
+              <div className="p-4 bg-paper-deep border border-rule rounded-[12px] space-y-1 hover:border-ink/40 transition-colors">
                 <MapPin className="w-4 h-4 text-vermillion mb-1" />
                 <span className="mono-label block text-[10px]">Location</span>
                 <p className="text-xs font-semibold text-ink">Rajkot, Gujarat</p>
                 <p className="text-[11px] text-pencil">India · IST (UTC+5:30)</p>
               </div>
-              <div className="p-4 bg-paper-deep border border-rule rounded-sm space-y-1">
+              <div className="p-4 bg-paper-deep border border-rule rounded-[12px] space-y-1 hover:border-ink/40 transition-colors">
                 <Sparkles className="w-4 h-4 text-vermillion mb-1" />
                 <span className="mono-label block text-[10px]">Interests</span>
                 <p className="text-xs font-semibold text-ink">Full-Stack &amp; Mobile</p>
@@ -378,7 +394,7 @@ export const HomePage: React.FC = () => {
         id="featured-projects"
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, margin: '-80px' }}
+        viewport={{ once: true, amount: 0.05 }}
         variants={fadeUp}
         className="border-t border-rule pt-16 sm:pt-20 scroll-mt-16"
       >
@@ -395,55 +411,47 @@ export const HomePage: React.FC = () => {
 
           <Link
             to="/projects"
-            className="btn-solid text-xs py-2 px-4 rounded-sm whitespace-nowrap self-start sm:self-auto"
+            className="btn-solid text-xs py-2 px-5 whitespace-nowrap self-start sm:self-auto"
           >
-            Open Sketchbook Journal (5) →
+            All Projects ({projects.length}) →
           </Link>
         </div>
 
-        <div className="space-y-12">
+        <div className="space-y-8">
           {featuredProjects.map((project, idx) => (
             <motion.article
               key={project.slug}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
+              viewport={{ once: true, amount: 0.05 }}
               transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className="border border-rule bg-paper-deep/65 p-6 sm:p-8 rounded-sm hover:border-vermillion/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
+              className="group border border-rule bg-paper-deep p-5 sm:p-7 rounded-[16px] hover:border-ink/40 hover:bg-linen-soft/80 hover:shadow-page transition-all duration-300"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 {/* Asymmetrical Left/Right alternation on desktop */}
                 <div className={`lg:col-span-6 space-y-4 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs font-bold text-vermillion">0{idx + 1}</span>
-                    <span className="text-rule select-none">/</span>
-                    <span className="mono-label text-pencil">{project.category}</span>
-                    <span className="text-rule select-none">·</span>
-                    <span className="mono-label text-pencil">{project.year}</span>
+                  <div className="flex items-center gap-2.5 font-mono text-[11px] text-pencil">
+                    <span className="font-bold text-vermillion">0{idx + 1}</span>
+                    <span>·</span>
+                    <span>{project.category}</span>
+                    <span>·</span>
+                    <span>{project.year}</span>
                   </div>
 
-                  <h3 className="text-[24px] sm:text-[30px] font-semibold text-ink leading-tight">
+                  <h3 className="font-display text-[24px] sm:text-[30px] font-bold text-ink leading-tight">
                     {project.title}
                   </h3>
 
-                  <p className="text-[16px] leading-relaxed text-ink">
+                  <p className="text-[15.5px] leading-relaxed text-pencil">
                     {project.oneLiner}
                   </p>
 
-                  {/* Main Engineering Challenge */}
-                  <div className="p-3.5 bg-paper border-l-2 border-vermillion font-sans text-xs text-ink rounded-r-sm">
-                    <span className="font-mono text-[10px] uppercase font-bold text-pencil block mb-0.5">
-                      Engineering Challenge:
-                    </span>
-                    {project.problem[0]}
-                  </div>
-
-                  {/* Technology Stack */}
+                  {/* Minimal Tech Pills */}
                   <div className="flex flex-wrap gap-1.5 pt-1">
-                    {project.stack.map((tech) => (
+                    {project.stack.slice(0, 4).map((tech) => (
                       <span
                         key={tech}
-                        className="px-2.5 py-0.5 bg-paper border border-rule font-mono text-[11px] text-ink rounded-xs"
+                        className="px-2.5 py-0.5 bg-paper border border-rule font-mono text-[11px] text-ink rounded-full"
                       >
                         {tech}
                       </span>
@@ -451,13 +459,13 @@ export const HomePage: React.FC = () => {
                   </div>
 
                   {/* Working Links */}
-                  <div className="pt-2 flex flex-wrap items-center gap-4 font-mono text-xs font-bold">
+                  <div className="pt-2 flex flex-wrap items-center gap-3">
                     {project.liveUrl && (
                       <a
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-ink hover:text-vermillion underline decoration-1 underline-offset-4"
+                        className="btn-solid text-xs min-h-[36px] px-4"
                       >
                         <span>Live Demo</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -468,35 +476,35 @@ export const HomePage: React.FC = () => {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-pencil hover:text-ink underline decoration-1 underline-offset-4"
+                        className="inline-flex items-center gap-1 px-4 min-h-[36px] rounded-full border border-rule bg-paper text-ink hover:border-ink font-mono text-xs font-medium transition-colors"
                       >
-                        <span>Source Code</span>
+                        <span>Code</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
                     )}
-                    <Link
-                      to="/projects"
-                      className="inline-flex items-center gap-1 text-pencil hover:text-vermillion ml-auto"
-                    >
-                      <span>In Journal Spread 0{idx + 1} →</span>
-                    </Link>
                   </div>
                 </div>
 
                 {/* Large Project Screenshot */}
                 <div className={`lg:col-span-6 ${idx % 2 === 1 ? 'lg:order-1' : ''}`}>
-                  <div className="relative group bg-white p-2.5 shadow-sm border border-rule rounded-sm">
-                    <div className="aspect-[16/10] overflow-hidden bg-paper border border-rule">
+                  <div
+                    onClick={() =>
+                      setActiveLightbox({
+                        src: project.image,
+                        alt: project.title,
+                        caption: project.imageCaption,
+                      })
+                    }
+                    className="relative bg-paper p-2 shadow-sm border border-rule rounded-[12px] cursor-zoom-in"
+                  >
+                    <div className="aspect-[16/10] rounded-[8px] overflow-hidden bg-linen-alt border border-rule">
                       <img
                         src={project.image}
                         alt={`${project.title} interface preview`}
-                        className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
+                        className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
                         loading="lazy"
                       />
                     </div>
-                    <p className="font-hand text-xs sm:text-sm text-pencil mt-2 text-center">
-                      {project.imageCaption}
-                    </p>
                   </div>
                 </div>
               </div>
@@ -511,7 +519,7 @@ export const HomePage: React.FC = () => {
       <motion.section
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, margin: '-80px' }}
+        viewport={{ once: true, amount: 0.05 }}
         variants={fadeUp}
         className="border-t border-rule pt-16 sm:pt-20"
       >
@@ -526,18 +534,22 @@ export const HomePage: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skillGroups.map((group) => {
+          {skillGroups.map((group, idx) => {
             const Icon = group.icon;
             return (
-              <div
+              <motion.div
                 key={group.title}
-                className="p-6 bg-paper-deep/65 border border-rule rounded-sm hover:border-vermillion/60 hover:-translate-y-0.5 transition-all duration-200 space-y-4"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.05 }}
+                transition={{ duration: 0.4, delay: idx * 0.05 }}
+                className="p-6 bg-paper-deep border border-rule rounded-[16px] hover:border-ink/40 hover:bg-linen-soft/75 hover:-translate-y-0.5 hover:shadow-page transition-all duration-200 space-y-4"
               >
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 bg-paper border border-rule rounded-sm text-vermillion">
+                  <div className="p-2.5 bg-paper border border-rule rounded-[10px] text-vermillion">
                     <Icon className="w-6 h-6" />
                   </div>
-                  <h2 className="font-sans font-semibold text-[20px] sm:text-[22px] leading-snug text-ink">
+                  <h2 className="font-display font-semibold text-[20px] sm:text-[22px] leading-snug text-ink">
                     {group.title}
                   </h2>
                 </div>
@@ -545,7 +557,7 @@ export const HomePage: React.FC = () => {
                   {group.items.map((item) => (
                     <span
                       key={item.name}
-                      className="inline-flex items-center gap-2 px-2.5 py-1.5 bg-paper border border-rule font-mono text-xs text-ink font-medium rounded-xs hover:border-ink hover:bg-white/60 transition-all"
+                      className="inline-flex items-center gap-2 px-3 py-1.5 bg-paper border border-rule font-mono text-xs text-ink font-medium rounded-full hover:border-ink hover:bg-dust-muted/40 transition-all"
                     >
                       <img
                         src={item.icon}
@@ -557,7 +569,7 @@ export const HomePage: React.FC = () => {
                     </span>
                   ))}
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>
@@ -569,7 +581,7 @@ export const HomePage: React.FC = () => {
       <motion.section
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, margin: '-80px' }}
+        viewport={{ once: true, amount: 0.05 }}
         variants={fadeUp}
         className="border-t border-rule pt-16 sm:pt-20"
       >
@@ -584,21 +596,25 @@ export const HomePage: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {philosophyPillars.map((pillar) => (
-            <div
+          {philosophyPillars.map((pillar, idx) => (
+            <motion.div
               key={pillar.num}
-              className="p-6 bg-paper-deep/65 border border-rule rounded-sm hover:border-ink hover:-translate-y-0.5 transition-all duration-200 space-y-2.5"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.4, delay: idx * 0.06 }}
+              className="p-6 bg-paper-deep border border-rule rounded-[16px] hover:border-ink/40 hover:bg-linen-soft/75 hover:-translate-y-0.5 hover:shadow-page transition-all duration-200 space-y-2.5"
             >
               <span className="font-mono text-xs font-bold text-vermillion block">
                 {pillar.num} / {pillar.title.toUpperCase()}
               </span>
-              <h3 className="font-sans font-semibold text-lg text-ink">
+              <h3 className="font-display font-semibold text-lg text-ink">
                 {pillar.title}
               </h3>
               <p className="text-sm text-pencil leading-relaxed">
                 {pillar.desc}
               </p>
-            </div>
+            </motion.div>
           ))}
         </div>
       </motion.section>
@@ -609,21 +625,21 @@ export const HomePage: React.FC = () => {
       <motion.section
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, margin: '-60px' }}
+        viewport={{ once: true, amount: 0.05 }}
         variants={fadeUp}
         className="border-t border-rule pt-16 sm:pt-20"
       >
-        <div className="p-8 sm:p-12 bg-paper-deep border border-rule rounded-sm">
+        <div className="p-8 sm:p-12 bg-paper-deep border border-rule rounded-[20px] shadow-page">
           <div className="max-w-2xl space-y-4">
             <span className="mono-label text-vermillion font-bold block">// 05. NEXT STEPS</span>
-            <h2 className="text-[30px] sm:text-[42px] font-semibold text-ink leading-tight">
+            <h2 className="font-display text-[30px] sm:text-[42px] font-bold text-ink leading-tight">
               Have an idea? Let&apos;s build something meaningful.
             </h2>
             <p className="text-[17px] text-pencil leading-relaxed">
               Open to software developer roles, engineering internships, and select client projects.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-3">
-              <Link to="/contact" className="btn-solid text-sm rounded-sm">
+              <Link to="/contact" className="btn-solid text-sm">
                 Contact Me →
               </Link>
               <a

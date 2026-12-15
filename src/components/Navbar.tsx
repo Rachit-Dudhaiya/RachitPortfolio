@@ -44,8 +44,7 @@ export const Navbar: React.FC = () => {
         <Link
           to="/"
           onClick={() => setMobileMenuOpen(false)}
-          className="font-sans font-black text-[20px] sm:text-[22px] tracking-tight text-ink no-underline hover:text-black transition-colors duration-micro shrink-0"
-          style={{ fontWeight: 900 }}
+          className="font-display font-extrabold text-[19px] sm:text-[21px] tracking-tight text-ink no-underline hover:text-vermillion transition-colors duration-micro shrink-0"
         >
           Rachit Dudhaiya
         </Link>
@@ -103,7 +102,7 @@ export const Navbar: React.FC = () => {
           <HamburgerMenu
             isOpen={mobileMenuOpen}
             onToggle={() => setMobileMenuOpen(!mobileMenuOpen)}
-            barColor="#111111"
+            barColor="#181715"
           />
         </div>
       </div>

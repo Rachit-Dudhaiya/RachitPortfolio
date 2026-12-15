@@ -17,9 +17,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const dragStart = useRef({ x: 0, y: 0 });
-  const containerRef = useRef<HTMLDivElement>(null);
 
-  // Keyboard navigation & Escape key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -45,17 +43,12 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
     setPan({ x: 0, y: 0 });
   };
 
-  // Mouse wheel zoom
   const handleWheel = (e: React.WheelEvent) => {
     e.preventDefault();
-    if (e.deltaY < 0) {
-      zoomIn();
-    } else {
-      zoomOut();
-    }
+    if (e.deltaY < 0) zoomIn();
+    else zoomOut();
   };
 
-  // Mouse drag pan
   const handleMouseDown = (e: React.MouseEvent) => {
     if (scale <= 1) return;
     setIsDragging(true);
@@ -77,28 +70,26 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="Image zoom preview"
-      className="fixed inset-0 z-100 bg-[#0B0B0A]/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-8 select-none"
+      className="fixed inset-0 z-50 bg-[#181715]/90 backdrop-blur-md flex flex-col justify-between p-4 sm:p-8 select-none"
     >
-      {/* Top Controls Bar */}
-      <div className="flex items-center justify-between text-white/90 z-10">
+      <div className="flex items-center justify-between text-[#f3eee3] z-10">
         <div className="font-mono text-xs sm:text-sm">
           <span>{alt}</span>
-          <span className="text-[#FF6B35] ml-2 font-bold">{Math.round(scale * 100)}%</span>
+          <span className="text-[#f0e6d5]/70 ml-2 font-bold">{Math.round(scale * 100)}%</span>
         </div>
 
-        {/* Zoom Action Buttons */}
         <div className="flex items-center gap-2 font-mono text-xs">
           <button
             onClick={zoomOut}
             disabled={scale <= 1}
-            className="w-8 h-8 flex items-center justify-center border border-white/30 hover:border-white disabled:opacity-30 disabled:pointer-events-none transition-colors"
+            className="w-8 h-8 rounded-full flex items-center justify-center border border-[#e2ddd5]/30 hover:border-[#f3eee3] disabled:opacity-30 disabled:pointer-events-none transition-colors"
             title="Zoom Out (-)"
           >
             -
           </button>
           <button
             onClick={resetZoom}
-            className="px-2.5 h-8 flex items-center justify-center border border-white/30 hover:border-white transition-colors"
+            className="px-3 h-8 rounded-full flex items-center justify-center border border-[#e2ddd5]/30 hover:border-[#f3eee3] transition-colors"
             title="Reset to 1:1"
           >
             1:1
@@ -106,14 +97,14 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
           <button
             onClick={zoomIn}
             disabled={scale >= 3}
-            className="w-8 h-8 flex items-center justify-center border border-white/30 hover:border-white disabled:opacity-30 disabled:pointer-events-none transition-colors"
+            className="w-8 h-8 rounded-full flex items-center justify-center border border-[#e2ddd5]/30 hover:border-[#f3eee3] disabled:opacity-30 disabled:pointer-events-none transition-colors"
             title="Zoom In (+)"
           >
             +
           </button>
           <button
             onClick={onClose}
-            className="ml-4 px-4 h-8 flex items-center justify-center bg-[#FF6B35] hover:bg-[#ff7e4d] text-white font-bold transition-colors cursor-pointer"
+            className="ml-3 px-4 h-8 rounded-full flex items-center justify-center bg-[#f3eee3] hover:bg-white text-[#181715] font-bold transition-colors cursor-pointer"
             title="Close (Esc)"
           >
             CLOSE ✕
@@ -121,9 +112,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
         </div>
       </div>
 
-      {/* Main Image Viewport with Pan & Zoom */}
       <div
-        ref={containerRef}
         onWheel={handleWheel}
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
@@ -145,13 +134,12 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
             maxHeight: '82vh',
             maxWidth: '90vw',
           }}
-          className="object-contain shadow-2xl border border-white/10 rounded-sm"
+          className="object-contain shadow-2xl border border-[#e2ddd5]/20 rounded-lg"
           draggable={false}
         />
       </div>
 
-      {/* Bottom Caption */}
-      <div className="text-center font-mono text-xs text-[#A8A296] z-10">
+      <div className="text-center font-mono text-xs text-[#e5e0d9]/80 z-10">
         <p>{caption || 'Click to zoom · Drag to pan · Scroll wheel to adjust · Press Esc to exit'}</p>
       </div>
     </div>
@@ -159,4 +147,3 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
 };
 
 export default ImageLightbox;
-

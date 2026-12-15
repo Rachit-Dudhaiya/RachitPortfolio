@@ -1,16 +1,24 @@
 :root {
-  --paper: #F3EEE3;
-  --paper-deep: #EAE2D5;
-  --desk: #F3EEE3;
-  --ink: #1C1B18;
-  --pencil: #77736B;
-  --rule: #D4C9B8;
-  --vermillion: #D94B2B;
-  --accent: #D94B2B;
+  /* User Palette: Soft Linen, Antique White, Dust Grey */
+  --paper: #f3eee3;
+  --paper-deep: #f0e6d5;
+  --surface-linen: #e7e0d5;
+  --surface-dust: #e5e0d9;
+  --surface-soft: #e7e3dc;
+  --desk: #f3eee3;
+  --rule: #e2ddd5;
+
+  /* Typography & Accent */
+  --ink: #181715;
+  --pencil: #656159;
+  --vermillion: #B55436;
+  --accent: #B55436;
   --blueprint: #2B4C8C;
 
-  --font-sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Source Serif 4', Georgia, serif;
-  --font-hand: 'Caveat', cursive;
+  /* Distinctive Font Pairing */
+  --font-display: 'Syne', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-hand: 'Instrument Serif', Georgia, serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }

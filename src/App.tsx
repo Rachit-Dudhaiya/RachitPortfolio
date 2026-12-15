@@ -6,6 +6,7 @@ import { ProjectsPage } from './pages/ProjectsPage';
 import { CaseStudyPage } from './pages/CaseStudyPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
+import { AdminPage } from './pages/AdminPage';
 
 const LegacyWorkRedirect: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -24,6 +25,7 @@ export const App: React.FC = () => {
           <Route path="/work/:slug" element={<LegacyWorkRedirect />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/admin" element={<AdminPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Layout>

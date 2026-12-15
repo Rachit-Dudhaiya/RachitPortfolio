@@ -73,7 +73,7 @@ export const ContactPage: React.FC = () => {
         {/* LEFT COLUMN (5 cols): Coordinates, Email Copy & Status */}
         <div className="lg:col-span-5 space-y-8">
           {/* Availability Status Card */}
-          <div className="p-6 bg-paper-deep border border-rule space-y-3 shadow-xs">
+          <div className="p-6 bg-paper-deep border border-rule rounded-[16px] space-y-3 shadow-xs">
             <div className="flex items-center gap-2.5">
               <span className="w-2.5 h-2.5 rounded-full bg-vermillion animate-pulse" />
               <span className="font-mono text-xs uppercase font-bold text-ink">
@@ -93,7 +93,7 @@ export const ContactPage: React.FC = () => {
             <span className="mono-label text-pencil text-xs uppercase block">
               Direct Email (Primary)
             </span>
-            <div className="flex items-center justify-between p-3.5 bg-paper border border-rule group hover:border-ink transition-colors">
+            <div className="flex items-center justify-between p-3.5 bg-paper-deep border border-rule rounded-[12px] group hover:border-ink transition-colors">
               <a
                 href={`mailto:${contactDetails.email}`}
                 className="text-base sm:text-lg font-mono font-medium text-ink hover:text-vermillion transition-colors truncate"
@@ -103,7 +103,7 @@ export const ContactPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="ml-3 px-2.5 py-1 text-xs font-mono font-bold border border-rule hover:border-ink hover:bg-paper-deep text-ink transition-colors cursor-pointer shrink-0"
+                className="ml-3 px-3 py-1 rounded-full text-xs font-mono font-bold border border-rule bg-paper hover:border-ink text-ink transition-colors cursor-pointer shrink-0"
                 title="Copy email to clipboard"
               >
                 {copiedEmail ? 'Copied ✓' : 'Copy'}
@@ -113,7 +113,7 @@ export const ContactPage: React.FC = () => {
 
           {/* Secondary Contact Coordinates */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="p-4 bg-paper border border-rule space-y-1">
+            <div className="p-4 bg-paper-deep border border-rule rounded-[12px] space-y-1">
               <span className="mono-label text-pencil text-[11px] uppercase block">
                 Direct Phone / WhatsApp
               </span>
@@ -125,7 +125,7 @@ export const ContactPage: React.FC = () => {
               </a>
             </div>
 
-            <div className="p-4 bg-paper border border-rule space-y-1">
+            <div className="p-4 bg-paper-deep border border-rule rounded-[12px] space-y-1">
               <span className="mono-label text-pencil text-[11px] uppercase block">
                 Base Location
               </span>
@@ -145,7 +145,7 @@ export const ContactPage: React.FC = () => {
                 href={contactDetails.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between p-3 bg-paper border border-rule hover:border-ink hover:bg-paper-deep transition-all text-ink font-semibold"
+                className="flex items-center justify-between p-3.5 bg-paper-deep border border-rule rounded-[12px] hover:border-ink hover:bg-linen-soft transition-all text-ink font-semibold"
               >
                 <span>GitHub · Rachit-Dudhaiya</span>
                 <span>↗</span>
@@ -155,7 +155,7 @@ export const ContactPage: React.FC = () => {
                 href={contactDetails.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between p-3 bg-paper border border-rule hover:border-ink hover:bg-paper-deep transition-all text-ink font-semibold"
+                className="flex items-center justify-between p-3.5 bg-paper-deep border border-rule rounded-[12px] hover:border-ink hover:bg-linen-soft transition-all text-ink font-semibold"
               >
                 <span>LinkedIn · Rachit Dudhaiya</span>
                 <span>↗</span>
@@ -164,7 +164,7 @@ export const ContactPage: React.FC = () => {
               <a
                 href="/assets/Rachit_Dudhaiya_Resume.pdf"
                 download="Rachit_Dudhaiya_Resume.pdf"
-                className="flex items-center justify-between p-3 bg-paper border border-rule hover:border-ink hover:bg-paper-deep transition-all text-ink font-semibold"
+                className="flex items-center justify-between p-3.5 bg-paper-deep border border-rule rounded-[12px] hover:border-ink hover:bg-linen-soft transition-all text-ink font-semibold"
               >
                 <span>Download Resume (PDF)</span>
                 <span>↓</span>
@@ -175,7 +175,7 @@ export const ContactPage: React.FC = () => {
 
         {/* RIGHT COLUMN (7 cols): Professional Project Inquiry Form */}
         <div className="lg:col-span-7">
-          <div className="p-6 sm:p-10 bg-paper border border-rule shadow-sm space-y-6">
+          <div className="p-6 sm:p-10 bg-paper-deep border border-rule rounded-[20px] shadow-page space-y-6">
             <div>
               <span className="mono-label text-vermillion font-bold block mb-1">
                 // PROJECT INQUIRY FORM
