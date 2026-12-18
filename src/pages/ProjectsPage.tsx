@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Layers } from 'lucide-react';
 import { useProjects } from '../hooks/useProjects';
-import { ImageLightbox } from '../components/ImageLightbox';
 import { ProjectStackModal } from '../components/ProjectStackModal';
 import { ProjectStackCard } from '../components/ProjectStackCard';
 import { ProjectGridCard } from '../components/ProjectGridCard';
@@ -9,11 +8,6 @@ import Stack from '../components/Stack';
 
 export const ProjectsPage: React.FC = () => {
   const { projects } = useProjects();
-  const [activeLightbox, setActiveLightbox] = useState<{
-    src: string;
-    alt: string;
-    caption?: string;
-  } | null>(null);
   const [stackModalIndex, setStackModalIndex] = useState<number | null>(null);
   const [mobileStackIndex, setMobileStackIndex] = useState(0);
   const [filter, setFilter] = useState<'All' | 'Web' | 'Mobile'>('All');
@@ -26,15 +20,6 @@ export const ProjectsPage: React.FC = () => {
 
   return (
     <div className="pt-8 sm:pt-14 space-y-12 max-w-site mx-auto pb-16">
-      {activeLightbox && (
-        <ImageLightbox
-          src={activeLightbox.src}
-          alt={activeLightbox.alt}
-          caption={activeLightbox.caption}
-          onClose={() => setActiveLightbox(null)}
-        />
-      )}
-
       {stackModalIndex !== null && (
         <ProjectStackModal
           projects={projects}
@@ -139,12 +124,7 @@ export const ProjectsPage: React.FC = () => {
       {/* Desktop / Tablet Grid View (3 columns x N rows on PC) */}
       <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredProjects.map((project, idx) => (
-          <ProjectGridCard
-            key={project.slug}
-            project={project}
-            index={idx}
-            onPreview={setActiveLightbox}
-          />
+          <ProjectGridCard key={project.slug} project={project} index={idx} />
         ))}
       </div>
     </div>

@@ -1,3 +1,9 @@
+export interface ProjectMetrics {
+  badge: string;
+  summary: string;
+  highlights: string[];
+}
+
 export interface Project {
   slug: string;
   year: string;
@@ -17,6 +23,9 @@ export interface Project {
   githubUrl?: string;
   image: string;
   imageCaption: string;
+  completion?: number;
+  performance?: ProjectMetrics;
+  security?: ProjectMetrics;
 }
 
 export interface Experience {

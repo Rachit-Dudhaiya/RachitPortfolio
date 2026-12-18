@@ -1,5 +1,6 @@
 import React from 'react';
-import { Github, Globe, Tag, User } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, Github, Globe, Tag, User } from 'lucide-react';
 import { ProjectSpreadData } from '../data/projectsData';
 
 interface ProjectCardBodyProps {
@@ -20,9 +21,27 @@ export const ProjectCardBody: React.FC<ProjectCardBodyProps> = ({
     >
       <div className="space-y-2">
         <div className="space-y-1">
-          <h3 className="font-sans font-bold text-[18px] sm:text-[19px] text-ink leading-snug line-clamp-2">
-            {project.title}
-          </h3>
+          <div className="flex items-start justify-between gap-2">
+            <h3 className="font-sans font-bold text-[18px] sm:text-[19px] text-ink leading-snug line-clamp-2">
+              <Link
+                to={`/projects/${project.slug}`}
+                onClick={(e) => e.stopPropagation()}
+                className="hover:text-vermillion transition-colors"
+              >
+                {project.title}
+              </Link>
+            </h3>
+            {compact && (
+              <Link
+                to={`/projects/${project.slug}`}
+                onClick={(e) => e.stopPropagation()}
+                className="shrink-0 inline-flex items-center gap-0.5 px-2.5 py-1 rounded-full bg-paper border border-rule font-mono text-[10px] font-semibold text-vermillion hover:border-ink transition-colors"
+              >
+                <span>Details</span>
+                <ArrowUpRight className="w-3 h-3" />
+              </Link>
+            )}
+          </div>
           <p
             className={`text-[13px] sm:text-[13.5px] text-pencil leading-relaxed ${
               compact ? 'line-clamp-2 sm:line-clamp-3' : 'line-clamp-3'
@@ -64,6 +83,7 @@ export const ProjectCardBody: React.FC<ProjectCardBodyProps> = ({
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
               aria-label={`View ${project.title} on GitHub`}
               title="View GitHub Repository"
               className="w-9 h-9 rounded-full border border-rule bg-paper text-ink hover:border-ink hover:text-vermillion flex items-center justify-center transition-colors duration-200"
@@ -76,6 +96,7 @@ export const ProjectCardBody: React.FC<ProjectCardBodyProps> = ({
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
               aria-label={`Open ${project.title} live website`}
               title="Open Live Website"
               className="w-9 h-9 rounded-full bg-vermillion text-[#f3eee3] hover:bg-ink hover:text-paper flex items-center justify-center transition-colors duration-200 shadow-xs"
