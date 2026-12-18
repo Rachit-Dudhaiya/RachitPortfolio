@@ -1,14 +1,11 @@
 import React, { useState } from 'react';
-import { Layers } from 'lucide-react';
 import { useProjects } from '../hooks/useProjects';
-import { ProjectStackModal } from '../components/ProjectStackModal';
 import { ProjectStackCard } from '../components/ProjectStackCard';
 import { ProjectGridCard } from '../components/ProjectGridCard';
 import Stack from '../components/Stack';
 
 export const ProjectsPage: React.FC = () => {
   const { projects } = useProjects();
-  const [stackModalIndex, setStackModalIndex] = useState<number | null>(null);
   const [mobileStackIndex, setMobileStackIndex] = useState(0);
   const [filter, setFilter] = useState<'All' | 'Web' | 'Mobile'>('All');
 
@@ -20,37 +17,18 @@ export const ProjectsPage: React.FC = () => {
 
   return (
     <div className="pt-8 sm:pt-14 space-y-12 max-w-site mx-auto pb-16">
-      {stackModalIndex !== null && (
-        <ProjectStackModal
-          projects={projects}
-          initialIndex={stackModalIndex}
-          onClose={() => setStackModalIndex(null)}
-        />
-      )}
-
       {/* Minimal Header & Centered Filter Pills */}
       <div className="space-y-8 border-b border-rule pb-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="space-y-2 max-w-xl">
-            <span className="mono-label text-vermillion font-semibold block">
-              // SELECTED WORK
-            </span>
-            <h1 className="font-display font-bold text-[36px] sm:text-[50px] leading-none tracking-tight text-ink">
-              Projects
-            </h1>
-            <p className="text-[16px] text-pencil leading-relaxed pt-1">
-              A curated index of live web platforms and mobile applications.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setStackModalIndex(0)}
-            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-rule bg-paper-deep hover:border-ink hover:bg-linen-soft font-mono text-xs font-semibold text-ink transition-colors cursor-pointer self-start sm:self-auto"
-          >
-            <Layers className="w-3.5 h-3.5 text-vermillion" />
-            <span>Stack View ({projects.length})</span>
-          </button>
+        <div className="space-y-2 max-w-xl">
+          <span className="mono-label text-vermillion font-semibold block">
+            // SELECTED WORK
+          </span>
+          <h1 className="font-display font-bold text-[36px] sm:text-[50px] leading-none tracking-tight text-ink">
+            Projects
+          </h1>
+          <p className="text-[16px] text-pencil leading-relaxed pt-1">
+            A curated index of live web platforms and mobile applications.
+          </p>
         </div>
 
         {/* Centered Category Filter Pills */}

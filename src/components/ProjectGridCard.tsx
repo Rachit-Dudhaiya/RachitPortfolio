@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { ProjectSpreadData } from '../data/projectsData';
 import { ProjectCardBody } from './ProjectCardBody';
+import { ProjectPreviewImage } from './ProjectPreviewImage';
 
 interface ProjectGridCardProps {
   project: ProjectSpreadData;
@@ -37,11 +38,11 @@ export const ProjectGridCard: React.FC<ProjectGridCardProps> = ({ project, index
     >
       {/* Framed Top Image with All-Around Border */}
       <div className="p-3 pb-0">
-        <div className="relative aspect-[16/10] w-full rounded-[12px] overflow-hidden bg-linen-alt border border-ink/15">
-          <img
+        <div className="relative aspect-[16/9] w-full rounded-[12px] overflow-hidden bg-linen-alt border border-ink/15">
+          <ProjectPreviewImage
             src={project.image}
             alt={`${project.title} interface preview`}
-            className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+            className="group-hover:scale-[1.03] transition-transform duration-500"
             loading="lazy"
           />
           <div className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-paper/90 border border-rule font-mono text-[10.5px] font-semibold text-ink opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-xs">

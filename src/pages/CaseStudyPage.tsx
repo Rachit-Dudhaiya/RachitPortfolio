@@ -11,6 +11,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { useProjects } from '../hooks/useProjects';
+import { ProjectPreviewImage } from '../components/ProjectPreviewImage';
 
 export const CaseStudyPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -81,11 +82,11 @@ export const CaseStudyPage: React.FC = () => {
               title={project.liveUrl ? `Open ${project.title} live website` : `Open ${project.title} repository`}
               className="group block rounded-[18px] bg-paper-deep border border-rule p-3 hover:border-ink/40 hover:shadow-page transition-all duration-300"
             >
-              <div className="relative aspect-[16/10] w-full rounded-[12px] overflow-hidden bg-linen-alt border border-ink/15">
-                <img
+              <div className="relative aspect-[16/9] w-full rounded-[12px] overflow-hidden bg-linen-alt border border-ink/15">
+                <ProjectPreviewImage
                   src={project.image}
                   alt={`${project.title} interface preview`}
-                  className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+                  className="group-hover:scale-[1.03] transition-transform duration-500"
                 />
                 <div className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ink/90 text-paper font-mono text-[11px] font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-sm">
                   <Globe className="w-3.5 h-3.5 text-vermillion" />
@@ -96,11 +97,10 @@ export const CaseStudyPage: React.FC = () => {
             </a>
           ) : (
             <div className="rounded-[18px] bg-paper-deep border border-rule p-3">
-              <div className="relative aspect-[16/10] w-full rounded-[12px] overflow-hidden bg-linen-alt border border-ink/15">
-                <img
+              <div className="relative aspect-[16/9] w-full rounded-[12px] overflow-hidden bg-linen-alt border border-ink/15">
+                <ProjectPreviewImage
                   src={project.image}
                   alt={`${project.title} interface preview`}
-                  className="w-full h-full object-cover object-top"
                 />
               </div>
             </div>
@@ -129,7 +129,7 @@ export const CaseStudyPage: React.FC = () => {
           </div>
 
           {/* Role / Team / Year */}
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="p-3 bg-paper-deep border border-rule rounded-[12px]">
               <span className="mono-label block text-[10px] mb-1">Role</span>
               <span className="text-xs sm:text-[13px] font-semibold text-ink block truncate">
@@ -245,19 +245,21 @@ export const CaseStudyPage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Performance Card */}
           <div className="p-6 bg-paper-deep border border-rule rounded-[18px] space-y-4">
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-[10px] bg-paper border border-rule text-vermillion">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="p-2.5 rounded-[10px] bg-paper border border-rule text-vermillion shrink-0">
                   <Gauge className="w-5 h-5" />
                 </div>
-                <div>
-                  <span className="mono-label block text-[10px]">Runtime &amp; Speed</span>
-                  <h2 className="font-sans font-bold text-[18px] text-ink">
+                <div className="min-w-0">
+                  <span className="mono-label block text-[10px] whitespace-nowrap">
+                    Runtime &amp; Speed
+                  </span>
+                  <h2 className="font-sans font-bold text-[18px] text-ink leading-tight">
                     Performance
                   </h2>
                 </div>
               </div>
-              <span className="px-2.5 py-1 rounded-full bg-paper border border-rule font-mono text-[10.5px] font-semibold text-vermillion">
+              <span className="px-3 py-1 rounded-full bg-paper border border-rule font-mono text-[10.5px] font-semibold text-vermillion whitespace-nowrap shrink-0">
                 {performance.badge}
               </span>
             </div>
@@ -281,19 +283,21 @@ export const CaseStudyPage: React.FC = () => {
 
           {/* Security Card */}
           <div className="p-6 bg-paper-deep border border-rule rounded-[18px] space-y-4">
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-[10px] bg-paper border border-rule text-vermillion">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="p-2.5 rounded-[10px] bg-paper border border-rule text-vermillion shrink-0">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
-                <div>
-                  <span className="mono-label block text-[10px]">Hardening &amp; Auth</span>
-                  <h2 className="font-sans font-bold text-[18px] text-ink">
+                <div className="min-w-0">
+                  <span className="mono-label block text-[10px] whitespace-nowrap">
+                    Hardening &amp; Auth
+                  </span>
+                  <h2 className="font-sans font-bold text-[18px] text-ink leading-tight">
                     Security
                   </h2>
                 </div>
               </div>
-              <span className="px-2.5 py-1 rounded-full bg-paper border border-rule font-mono text-[10.5px] font-semibold text-vermillion">
+              <span className="px-3 py-1 rounded-full bg-paper border border-rule font-mono text-[10.5px] font-semibold text-vermillion whitespace-nowrap shrink-0">
                 {security.badge}
               </span>
             </div>

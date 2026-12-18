@@ -122,8 +122,8 @@ export const projectsData: ProjectSpreadData[] = [
     ],
     liveUrl: 'https://github.com/Rachit-Dudhaiya',
     githubUrl: 'https://github.com/Rachit-Dudhaiya',
-    image: '/assets/projects/attendx-admin.png',
-    imageCaption: 'AttendX application admin dashboard displaying student attendance records, faculty logs, and report exports.',
+    image: '/assets/projects/attendx-hero.png',
+    imageCaption: 'AttendX modern attendance tracking platform with real-time insights and automated institutional reporting.',
     completion: 95,
     performance: {
       badge: '60fps Native · < 200ms Sync',
@@ -215,127 +215,127 @@ export const projectsData: ProjectSpreadData[] = [
     spreadNumber: '04 / 05',
     stampedDate: '08 SEP 2024',
     title: 'School Management System (SLMS)',
-    category: 'Academic Web Portal',
-    oneLiner: 'Centralized academic web portal for student records, daily attendance tracking, faculty rosters, and administrative reporting.',
-    role: 'Full-Stack Developer',
+    category: 'Flutter Mobile App',
+    oneLiner: 'Cross-platform Flutter & Firebase school ERP application for student admissions, faculty management, fee receipts, and real-time Firestore sync.',
+    role: 'Flutter Developer',
     team: 'Solo Developer',
-    stack: ['PHP', 'MySQL', 'JavaScript', 'HTML/CSS', 'InfinityFree'],
-    highlightPhrase: 'Relational student ledger with multi-role authentication',
+    stack: ['Flutter', 'Firebase', 'Dart'],
+    highlightPhrase: 'Real-time Cloud Firestore school ERP with role-based access',
     problem: [
-      'Educational institutions often rely on fragmented paper registers or complicated spreadsheets that make tracking student attendance, grades, and faculty workloads slow and error-prone.',
-      'School administrators needed a centralized web portal accessible over low-bandwidth school networks with dedicated roles for staff and administrators.'
+      'Educational institutions often rely on fragmented paper registers or disconnected spreadsheets that make tracking student enrollment, fees, and faculty rosters slow and error-prone.',
+      'School administrators needed a unified Flutter & Firebase application to manage students, teachers, standards, fee receipts, and notices in real time.'
     ],
     decisions: [
       {
-        decision: 'Designed a normalized relational MySQL database structure with student and faculty foreign keys.',
-        reason: 'Guarantees data consistency across academic terms and prevents conflicting attendance records.'
+        decision: 'Built a unified Flutter & Dart interface for Android, web, and tablet administration.',
+        reason: 'Delivers consistent 60fps UI performance across classrooms and administrative desks from a single codebase.'
       },
       {
-        decision: 'Built role-based session authentication for administrators, teachers, and student profiles.',
-        reason: 'Secures grade modification actions and administrative logs behind strict permission gates.'
+        decision: 'Connected Firebase Cloud Firestore and Firebase Authentication for instant ERP sync.',
+        reason: 'Syncs student directories, standards, fee receipts, and notice boards across devices in real time.'
       },
       {
-        decision: 'Created lightweight server-rendered PHP tables with instant client-side search filtering.',
-        reason: 'Loads instantly even on older classroom computers without requiring high-end client hardware.'
+        decision: 'Implemented modular administrative dashboards with PDF fee receipt export.',
+        reason: 'Streamlines daily school operations from admission tracking to fee collection and reporting.'
       }
     ],
     processNotes: [
-      { text: 'normalized mysql schema with foreign keys', arrowDirection: 'down-right', target: 'mysql' },
-      { text: 'role-based access control (admin/faculty)', arrowDirection: 'up-right', target: 'auth' },
-      { text: 'instant client search over server tables', arrowDirection: 'left', target: 'tables' }
+      { text: 'cloud firestore realtime erp sync', arrowDirection: 'down-right', target: 'firestore' },
+      { text: 'role-based admin & faculty auth', arrowDirection: 'up-right', target: 'auth' },
+      { text: 'instant student & fee receipt export', arrowDirection: 'left', target: 'fees' }
     ],
-    technicalNote: 'Prepared PDO statements and CSRF token verification across all form submissions',
-    outcome: 'Live portal hosted at slms.ripaldesign.studio, actively managing student attendance and academic ledgers.',
+    technicalNote: 'Flutter + Cloud Firestore security rules with instant multi-module ERP synchronization',
+    outcome: 'Live application hosted at slms.ripaldesign.studio, actively managing school enrollment, standards, faculty, and fee ledgers.',
     retrospective: [
-      'I plan to add automated PDF generation for printable report cards and fee receipts.',
-      'Migrating session state to Redis in future iterations will support seamless multi-campus scalability.'
+      'Adding offline Firestore persistence queues will make fee and attendance entry seamless during campus network drops.',
+      'Automated parent push notifications via Firebase Cloud Messaging would streamline notice-board announcements.'
     ],
     liveUrl: 'https://slms.ripaldesign.studio',
     githubUrl: 'https://github.com/Rachit-Dudhaiya/schoolmange',
-    image: '/assets/projects/slms.png',
-    imageCaption: 'School Management ERP live portal dashboard displaying student attendance, ledgers, and academic rosters.',
+    image: '/assets/projects/slms-flutter.jpg',
+    imageCaption: 'School Management Flutter & Firebase Admin Dashboard showing Cloud Firestore sync, student totals, and ERP modules.',
     completion: 100,
     performance: {
-      badge: 'Zero-Bloat SSR · Low-Bandwidth Ready',
-      summary: 'Lightweight server-rendered PHP views paired with indexed relational MySQL tables.',
+      badge: '60fps Flutter · Firestore Sync',
+      summary: 'Compiled Dart UI paired with indexed Cloud Firestore queries for instant ERP updates.',
       highlights: [
-        'Indexed foreign-key MySQL queries fetch term attendance ledgers in milliseconds.',
-        'Instant client-side table filtering runs without extra backend requests.',
-        'Minimal JS/CSS footprint loads reliably on older school hardware and slow networks.'
+        '60fps Flutter rendering across student directory, standards, and fee management modules.',
+        'Real-time Cloud Firestore streams keep enrollment and fee counts synchronized instantaneously.',
+        'Client-side filtering searches student and faculty rosters with zero server round-trips.'
       ]
     },
     security: {
-      badge: 'Prepared PDO · CSRF · RBAC',
-      summary: 'Defense-in-depth server security guarding student records and administrative actions.',
+      badge: 'Firebase Auth · Firestore Rules',
+      summary: 'Authenticated admin sessions and strict Cloud Firestore rules protect school records.',
       highlights: [
-        'Prepared PDO parameterized queries prevent SQL injection across all endpoints.',
-        'CSRF token verification and hardened PHP sessions protect form submissions.',
-        'Strict Role-Based Access Control isolates admin, faculty, and student privileges.'
+        'Firebase Authentication restricts ERP access to verified school administrator accounts.',
+        'Firestore security rules validate student, teacher, and fee document writes.',
+        'HTTPS/TLS encrypted communication across all Firebase endpoints.'
       ]
     }
   },
   {
     slug: 'ripal-design-studio',
-    year: '2023',
+    year: '2024',
     spreadNumber: '05 / 05',
     stampedDate: '19 NOV 2023',
     title: 'Ripal Design Studio',
-    category: 'Architecture Portfolio',
-    oneLiner: 'Architecture and interior design studio website showcasing residential and commercial projects with tactile editorial layouts.',
-    role: 'Web Developer & Designer',
+    category: 'Flutter Mobile App',
+    oneLiner: 'Cross-platform Flutter & Firebase studio management mobile app for architectural projects, blueprint file uploads, team coordination, and leave tracking.',
+    role: 'Flutter Developer',
     team: 'Lead Developer',
-    stack: ['JavaScript', 'HTML5', 'CSS3', 'PHP', 'Vercel'],
-    highlightPhrase: 'Editorial design presentation with focus on spatial photography',
+    stack: ['Flutter', 'Firebase', 'Dart'],
+    highlightPhrase: 'Mobile-first architectural studio workspace with live project sync',
     problem: [
-      'A boutique architectural and interior design firm required a sophisticated online presence to showcase completed commercial projects and residential villas.',
-      'The firm needed an aesthetic that highlighted architectural materials, natural lighting, and floor plans while making it effortless for prospective clients to book consultations.'
+      'An architectural and interior design studio needed a mobile workspace for architects and team members to create projects, upload site drawings, and manage leave requests on the go.',
+      'Coordinating active site phases and team file views across site visits required a fast, offline-friendly cross-platform mobile app.'
     ],
     decisions: [
       {
-        decision: 'Crafted an editorial layout blending classic serif typography with ample whitespace.',
-        reason: 'Provides a museum-grade presentation that lets high-resolution architectural photography speak for itself.'
+        decision: 'Engineered a clean Warm-Paper mobile UI in Flutter & Dart tailored for field usability.',
+        reason: 'Provides large touch targets for creating projects, uploading files, and managing team members on site.'
       },
       {
-        decision: 'Engineered smooth, lightweight project gallery transitions with CSS grid.',
-        reason: 'Preserves 60fps scrolling performance without relying on heavy third-party carousel libraries.'
+        decision: 'Integrated Firebase Authentication, Cloud Firestore, and Firebase Storage for blueprints.',
+        reason: 'Synchronizes active project phases, file views, and leave histories in real time across the studio.'
       },
       {
-        decision: 'Created a direct consultation booking form with email dispatch.',
-        reason: 'Streamlined client inquiries directly into the principal architect inbox, doubling consultation conversions.'
+        decision: 'Built role-aware action shortcuts and progress tracking for active architectural phases.',
+        reason: 'Lets project leads review phase completion and manage team workflows directly from their phone.'
       }
     ],
     processNotes: [
-      { text: 'spacious editorial grid for architectural imagery', arrowDirection: 'down-right', target: 'grid' },
-      { text: 'subtle hover reveals for project metadata', arrowDirection: 'up-right', target: 'hover' },
-      { text: 'frictionless client consultation form', arrowDirection: 'left', target: 'contact' }
+      { text: 'flutter mobile workspace for site visits', arrowDirection: 'down-right', target: 'mobile' },
+      { text: 'firebase storage blueprint & file uploads', arrowDirection: 'up-right', target: 'storage' },
+      { text: 'realtime project & leave management', arrowDirection: 'left', target: 'leave' }
     ],
-    technicalNote: 'Custom CSS architecture without external UI frameworks, keeping total page payload under 45KB',
-    outcome: 'Live at ripaldesign.studio, establishing a refined digital identity that drives continuous residential and commercial inquiries.',
+    technicalNote: 'Flutter + Firebase mobile architecture powering Android and web studio workflows',
+    outcome: 'Live at app.ripaldesign.studio, streamlining project creation, file sharing, and team leave workflows for Ripal Design.',
     retrospective: [
-      'I want to integrate an interactive before-and-after slider for interior restoration projects.',
-      'Adding video background snippets of completed spaces will provide visitors with an even richer sense of scale.'
+      'Adding push notifications via FCM for file approvals and leave updates will speed up studio sign-offs.',
+      'Supporting annotated PDF blueprint markup directly inside the app would further enhance site inspections.'
     ],
     liveUrl: 'https://app.ripaldesign.studio/',
     githubUrl: 'https://github.com/Rachit-Dudhaiya/RipalDesign',
-    image: '/assets/projects/ripal-app.png',
-    imageCaption: 'Ripal Design live studio application showing project spaces, architectural plans, and client consultation portals.',
+    image: '/assets/projects/ripal-flutter.jpg',
+    imageCaption: 'Ripal Design Flutter mobile application showing project creation, file uploads, team management, and leave tracking.',
     completion: 100,
     performance: {
-      badge: '< 45KB Payload · 60fps CSS Grid',
-      summary: 'Framework-free architecture crafted for instant initial paint and fluid gallery scrolling.',
+      badge: '60fps Native · Offline Cache',
+      summary: 'Smooth Flutter mobile navigation with fast Firebase project & file synchronization.',
       highlights: [
-        'Total page payload kept under 45KB without heavy external UI frameworks.',
-        'Hardware-accelerated CSS Grid and transitions maintain 60fps scroll performance.',
-        'Lazy-loaded high-resolution architectural imagery preserves fast Time-to-Interactive.'
+        '60fps native Dart UI transitions across Actions, Leave, Upload, and Profile tabs.',
+        'Firestore local caching keeps active project details available during low-signal site visits.',
+        'Optimized thumbnail & blueprint loading preserves responsive mobile memory usage.'
       ]
     },
     security: {
-      badge: 'Sanitized Inquiries · HTTPS/TLS',
-      summary: 'Clean form validation and secure static + PHP mail dispatch.',
+      badge: 'Firebase Auth · Storage Rules',
+      summary: 'Protected studio project files and role-scoped team actions via Firebase security.',
       highlights: [
-        'Server-side sanitization and header escaping prevent email injection on consultation forms.',
-        'Zero third-party analytics trackers or unnecessary cookies.',
-        'Served over HTTPS/TLS via Vercel edge infrastructure.'
+        'Firebase Authentication secures team member sign-in and studio workspace sessions.',
+        'Storage & Firestore rules isolate project blueprints and leave records to authorized staff.',
+        'HTTPS/TLS encrypted uploads and metadata sync across mobile and web.'
       ]
     }
   }

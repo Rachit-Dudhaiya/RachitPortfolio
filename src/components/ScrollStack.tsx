@@ -331,7 +331,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
       if (!delta || scrollsInside(event.target, windowed ? document.body : root, delta)) return;
       const base = gliding ? goal : readScroll();
       if ((delta < 0 && base <= 0) || (delta > 0 && base >= maxScroll() - 0.5)) return;
-      event.preventDefault();
+      if (event.cancelable) event.preventDefault();
       window.clearTimeout(rest);
       glideTo(base + delta);
     };

@@ -18,6 +18,7 @@ import { useProjects } from '../hooks/useProjects';
 import { PaperStillLife } from '../components/PaperStillLife';
 import { TextLink } from '../components/TextLink';
 import { ImageLightbox } from '../components/ImageLightbox';
+import { ProjectPreviewImage } from '../components/ProjectPreviewImage';
 import ScrollStack, { ScrollStackItem } from '../components/ScrollStack';
 
 const fadeUp = {
@@ -508,11 +509,11 @@ export const HomePage: React.FC = () => {
                     }
                     className="relative bg-paper p-2 shadow-sm border border-rule rounded-[12px] cursor-zoom-in"
                   >
-                    <div className="aspect-[16/10] rounded-[8px] overflow-hidden bg-linen-alt border border-rule">
-                      <img
+                    <div className="aspect-[16/9] rounded-[8px] overflow-hidden bg-linen-alt border border-rule">
+                      <ProjectPreviewImage
                         src={project.image}
                         alt={`${project.title} interface preview`}
-                        className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+                        className="group-hover:scale-[1.03] transition-transform duration-500"
                         loading="lazy"
                       />
                     </div>

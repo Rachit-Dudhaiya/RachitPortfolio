@@ -17,6 +17,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const dragStart = useRef({ x: 0, y: 0 });
+  const viewportRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -43,11 +44,21 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
     setPan({ x: 0, y: 0 });
   };
 
-  const handleWheel = (e: React.WheelEvent) => {
-    e.preventDefault();
-    if (e.deltaY < 0) zoomIn();
-    else zoomOut();
-  };
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+
+    const handleNativeWheel = (e: WheelEvent) => {
+      if (e.cancelable) e.preventDefault();
+      if (e.deltaY < 0) zoomIn();
+      else zoomOut();
+    };
+
+    viewport.addEventListener('wheel', handleNativeWheel, { passive: false });
+    return () => {
+      viewport.removeEventListener('wheel', handleNativeWheel);
+    };
+  }, []);
 
   const handleMouseDown = (e: React.MouseEvent) => {
     if (scale <= 1) return;
@@ -113,7 +124,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
       </div>
 
       <div
-        onWheel={handleWheel}
+        ref={viewportRef}
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
