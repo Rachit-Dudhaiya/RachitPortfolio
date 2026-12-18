@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { LoadingScreen } from '../components/LoadingScreen';
 import {
   Lock,
   LogOut,
@@ -234,11 +235,7 @@ export const AdminPage: React.FC = () => {
   };
 
   if (session.loading) {
-    return (
-      <div className="min-h-[60vh] flex items-center justify-center font-mono text-xs text-pencil">
-        Verifying admin session...
-      </div>
-    );
+    return <LoadingScreen inline label="Verifying Session" />;
   }
 
   /* =========================================================================
@@ -246,7 +243,7 @@ export const AdminPage: React.FC = () => {
   ========================================================================= */
   if (!session.authenticated) {
     return (
-      <div className="py-16 sm:py-24 max-w-md mx-auto">
+      <div className="min-h-[70vh] flex flex-col justify-center py-12 max-w-md mx-auto">
         <div className="bg-paper-deep border border-rule rounded-[20px] p-8 shadow-page space-y-6">
           <div className="space-y-2">
             <div className="w-10 h-10 rounded-full bg-paper border border-rule flex items-center justify-center text-vermillion">
@@ -363,7 +360,7 @@ export const AdminPage: React.FC = () => {
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-rule bg-paper-deep text-ink hover:border-ink font-mono text-xs font-medium transition-colors"
           >
             <span>View Live Page</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
+            <ArrowUpRight className="w-3.5 h-3.5 arrow-diag" />
           </Link>
           <button
             onClick={handleLogout}

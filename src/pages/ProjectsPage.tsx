@@ -32,9 +32,11 @@ export const ProjectsPage: React.FC = () => {
         </div>
 
         {/* Centered Category Filter Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5">
+        <div className="flex items-center justify-center gap-2 sm:gap-2.5">
           {(['All', 'Web', 'Mobile'] as const).map((tab) => {
             const active = filter === tab;
+            const desktopLabel =
+              tab === 'All' ? 'All Projects' : tab === 'Web' ? 'Web Platforms' : 'Mobile Apps';
             return (
               <button
                 key={tab}
@@ -42,13 +44,14 @@ export const ProjectsPage: React.FC = () => {
                   setFilter(tab);
                   setMobileStackIndex(0);
                 }}
-                className={`px-5 py-2 rounded-full text-xs font-medium border transition-all duration-150 cursor-pointer ${
+                className={`px-4 sm:px-5 py-2 rounded-full text-xs font-medium border whitespace-nowrap transition-all duration-150 cursor-pointer ${
                   active
                     ? 'bg-ink text-paper border-ink shadow-xs'
                     : 'bg-paper-deep text-pencil border-rule hover:text-ink hover:border-ink/40'
                 }`}
               >
-                {tab === 'All' ? 'All Projects' : tab === 'Web' ? 'Web Platforms' : 'Mobile Apps'}
+                <span className="sm:hidden">{tab}</span>
+                <span className="hidden sm:inline">{desktopLabel}</span>
               </button>
             );
           })}

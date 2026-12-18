@@ -47,7 +47,7 @@ export const ProjectGridCard: React.FC<ProjectGridCardProps> = ({ project, index
           />
           <div className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-paper/90 border border-rule font-mono text-[10.5px] font-semibold text-ink opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-xs">
             <span>View Details</span>
-            <ArrowUpRight className="w-3 h-3 text-vermillion" />
+            <ArrowUpRight className="w-3 h-3 text-vermillion arrow-diag" />
           </div>
         </div>
       </div>

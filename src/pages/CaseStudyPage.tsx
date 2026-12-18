@@ -5,6 +5,8 @@ import {
   ArrowLeft,
   ArrowUpRight,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Gauge,
   Github,
   Globe,
@@ -12,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useProjects } from '../hooks/useProjects';
 import { ProjectPreviewImage } from '../components/ProjectPreviewImage';
+import { LoadingScreen } from '../components/LoadingScreen';
 
 export const CaseStudyPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -21,18 +24,19 @@ export const CaseStudyPage: React.FC = () => {
 
   if (currentIndex === -1) {
     if (loading) {
-      return (
-        <div className="pt-16 pb-24 max-w-site mx-auto text-center font-mono text-sm text-pencil">
-          Loading project details...
-        </div>
-      );
+      return <LoadingScreen inline label="Loading Project Details" />;
     }
     return <Navigate to="/projects" replace />;
   }
 
   const project = projects[currentIndex];
-  const prevProject = currentIndex > 0 ? projects[currentIndex - 1] : null;
-  const nextProject = currentIndex < projects.length - 1 ? projects[currentIndex + 1] : null;
+  const hasMultiple = projects.length > 1;
+  const prevProject = hasMultiple
+    ? projects[(currentIndex - 1 + projects.length) % projects.length]
+    : null;
+  const nextProject = hasMultiple
+    ? projects[(currentIndex + 1) % projects.length]
+    : null;
 
   const liveHref = project.liveUrl || project.githubUrl;
   const completion = Math.min(100, Math.max(0, project.completion ?? 100));
@@ -57,8 +61,8 @@ export const CaseStudyPage: React.FC = () => {
 
   return (
     <article className="pt-8 sm:pt-12 pb-16 space-y-12 sm:space-y-16 max-w-site mx-auto">
-      {/* Back Link */}
-      <div>
+      {/* Top Bar: Back Link + Quick Prev / Next Project Controls */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/projects"
           className="inline-flex items-center gap-2 font-mono text-xs text-pencil hover:text-vermillion transition-colors duration-micro"
@@ -66,6 +70,32 @@ export const CaseStudyPage: React.FC = () => {
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to all projects</span>
         </Link>
+
+        {hasMultiple && prevProject && nextProject && (
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-[11px] text-pencil mr-1">
+              {String(currentIndex + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+            </span>
+            <Link
+              to={`/projects/${prevProject.slug}`}
+              title={`Previous: ${prevProject.title}`}
+              aria-label={`Previous project: ${prevProject.title}`}
+              className="inline-flex items-center gap-1 px-3 h-8 rounded-full border border-rule bg-paper-deep text-ink hover:border-ink hover:text-vermillion font-mono text-xs font-medium transition-colors"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Prev</span>
+            </Link>
+            <Link
+              to={`/projects/${nextProject.slug}`}
+              title={`Next: ${nextProject.title}`}
+              aria-label={`Next project: ${nextProject.title}`}
+              className="inline-flex items-center gap-1.5 px-4 h-8 rounded-full bg-ink text-paper hover:bg-vermillion hover:text-[#f3eee3] font-mono text-xs font-semibold transition-colors"
+            >
+              <span>Next Project</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        )}
       </div>
 
       {/* =========================================================================
@@ -91,7 +121,7 @@ export const CaseStudyPage: React.FC = () => {
                 <div className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ink/90 text-paper font-mono text-[11px] font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-sm">
                   <Globe className="w-3.5 h-3.5 text-vermillion" />
                   <span>{project.liveUrl ? 'Open Live Site' : 'Open Link'}</span>
-                  <ArrowUpRight className="w-3 h-3" />
+                  <ArrowUpRight className="w-3 h-3 arrow-diag" />
                 </div>
               </div>
             </a>
@@ -177,7 +207,7 @@ export const CaseStudyPage: React.FC = () => {
                 >
                   <Globe className="w-4 h-4" />
                   <span>Open Live Website</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <ArrowUpRight className="w-3.5 h-3.5 arrow-diag" />
                 </a>
               )}
               {project.githubUrl && (
@@ -189,7 +219,7 @@ export const CaseStudyPage: React.FC = () => {
                 >
                   <Github className="w-4 h-4" />
                   <span>GitHub Repository</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <ArrowUpRight className="w-3.5 h-3.5 arrow-diag" />
                 </a>
               )}
             </div>
@@ -384,33 +414,6 @@ export const CaseStudyPage: React.FC = () => {
         </section>
       </div>
 
-      {/* Prev / Next Navigation */}
-      <nav
-        aria-label="Project Navigation"
-        className="border-t border-rule pt-8 flex items-center justify-between gap-4 text-[14px] font-mono"
-      >
-        {prevProject ? (
-          <Link
-            to={`/projects/${prevProject.slug}`}
-            className="text-ink hover:text-vermillion transition-colors"
-          >
-            ← {prevProject.title}
-          </Link>
-        ) : (
-          <div />
-        )}
-
-        {nextProject ? (
-          <Link
-            to={`/projects/${nextProject.slug}`}
-            className="text-ink hover:text-vermillion transition-colors text-right"
-          >
-            {nextProject.title} →
-          </Link>
-        ) : (
-          <div />
-        )}
-      </nav>
     </article>
   );
 };

@@ -148,7 +148,7 @@ export const ContactPage: React.FC = () => {
                 className="flex items-center justify-between p-3.5 bg-paper-deep border border-rule rounded-[12px] hover:border-ink hover:bg-linen-soft transition-all text-ink font-semibold"
               >
                 <span>GitHub · Rachit-Dudhaiya</span>
-                <span>↗</span>
+                <span className="arrow-diag">↗</span>
               </a>
 
               <a
@@ -158,7 +158,7 @@ export const ContactPage: React.FC = () => {
                 className="flex items-center justify-between p-3.5 bg-paper-deep border border-rule rounded-[12px] hover:border-ink hover:bg-linen-soft transition-all text-ink font-semibold"
               >
                 <span>LinkedIn · Rachit Dudhaiya</span>
-                <span>↗</span>
+                <span className="arrow-diag">↗</span>
               </a>
 
               <a

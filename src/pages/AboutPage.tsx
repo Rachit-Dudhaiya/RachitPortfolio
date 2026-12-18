@@ -79,7 +79,7 @@ export const AboutPage: React.FC = () => {
   ];
 
   return (
-    <div className="pt-8 sm:pt-14 space-y-24 sm:space-y-32 max-w-4xl mx-auto">
+    <div className="pt-8 sm:pt-14 space-y-24 sm:space-y-32 max-w-site mx-auto">
       {/* =========================================================================
           MAIN INTRODUCTION & HEADLINE
       ========================================================================= */}
@@ -150,7 +150,7 @@ export const AboutPage: React.FC = () => {
                 rel="noopener noreferrer"
                 className="btn-solid text-xs py-2 px-3"
               >
-                GitHub Profile ↗
+                GitHub Profile <span className="arrow-diag">↗</span>
               </a>
               <a
                 href={contactDetails.linkedin}
@@ -158,14 +158,14 @@ export const AboutPage: React.FC = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-ink text-ink hover:bg-paper-deep transition-colors"
               >
-                LinkedIn ↗
+                LinkedIn <span className="arrow-diag">↗</span>
               </a>
               <a
                 href="/assets/Rachit_Dudhaiya_Resume.pdf"
                 download="Rachit_Dudhaiya_Resume.pdf"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-rule text-pencil hover:text-ink hover:border-ink transition-colors"
               >
-                Download Resume (PDF) ↗
+                Download Resume (PDF) <span className="arrow-diag">↗</span>
               </a>
             </div>
           </div>
@@ -385,7 +385,7 @@ export const AboutPage: React.FC = () => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-ink text-ink font-mono text-xs font-bold hover:bg-paper transition-colors"
             >
-              Inspect GitHub Repositories ↗
+              Inspect GitHub Repositories <span className="arrow-diag">↗</span>
             </a>
           </div>
         </div>

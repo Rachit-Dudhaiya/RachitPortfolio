@@ -120,8 +120,8 @@ export const projectsData: ProjectSpreadData[] = [
       'I plan to add offline local caching for campus zones with intermittent cellular coverage.',
       'Adding biometric fingerprint check-in could further prevent proxy attendance.'
     ],
-    liveUrl: 'https://github.com/Rachit-Dudhaiya',
-    githubUrl: 'https://github.com/Rachit-Dudhaiya',
+    liveUrl: 'https://attendx.ripaldesign.studio/#/landing',
+    githubUrl: 'https://github.com/YashVinchhi/attendence_flutter',
     image: '/assets/projects/attendx-hero.png',
     imageCaption: 'AttendX modern attendance tracking platform with real-time insights and automated institutional reporting.',
     completion: 95,

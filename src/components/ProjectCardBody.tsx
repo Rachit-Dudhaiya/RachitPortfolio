@@ -38,7 +38,7 @@ export const ProjectCardBody: React.FC<ProjectCardBodyProps> = ({
                 className="shrink-0 inline-flex items-center gap-0.5 px-2.5 py-1 rounded-full bg-paper border border-rule font-mono text-[10px] font-semibold text-vermillion hover:border-ink transition-colors"
               >
                 <span>Details</span>
-                <ArrowUpRight className="w-3 h-3" />
+                <ArrowUpRight className="w-3 h-3 arrow-diag" />
               </Link>
             )}
           </div>

@@ -25,7 +25,11 @@ export const TextLink: React.FC<TextLinkProps> = ({
         className={`text-link ${className}`}
       >
         {children}
-        {!href.startsWith('mailto:') && <span>&nbsp;↗</span>}
+        {!href.startsWith('mailto:') && (
+          <span>
+            &nbsp;<span className="arrow-diag">↗</span>
+          </span>
+        )}
       </a>
     );
   }

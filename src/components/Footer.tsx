@@ -1,12 +1,11 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { contactDetails } from '../data/projectsData';
 
 export const Footer: React.FC = () => {
   return (
     <footer className="w-full border-t border-rule mt-20 sm:mt-28 py-12 bg-paper text-pencil">
-      <div className="max-w-site mx-auto px-6 sm:px-10 space-y-8">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-[14px] leading-relaxed">
+      <div className="w-full sm:w-[70%] mx-auto px-6 sm:px-0 space-y-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 text-[14px] leading-relaxed">
           {/* Column 1: Name, Role and Location */}
           <div className="space-y-1">
             <p className="font-semibold text-ink text-[16px]">{contactDetails.name}</p>
@@ -18,25 +17,7 @@ export const Footer: React.FC = () => {
             </p>
           </div>
 
-          {/* Column 2: Navigation Links */}
-          <div className="flex flex-col gap-2 sm:items-center">
-            <div className="flex flex-col gap-2 text-sm">
-              <Link to="/" className="text-ink hover:text-black font-medium transition-colors">
-                Home
-              </Link>
-              <Link to="/projects" className="text-ink hover:text-black font-medium transition-colors">
-                Projects Journal
-              </Link>
-              <Link to="/about" className="text-ink hover:text-black font-medium transition-colors">
-                About & Journey
-              </Link>
-              <Link to="/contact" className="text-ink hover:text-black font-medium transition-colors">
-                Contact & Hire
-              </Link>
-            </div>
-          </div>
-
-          {/* Column 3: Contact & Links */}
+          {/* Column 2: Contact & Links */}
           <div className="sm:text-right space-y-1.5 text-sm">
             <a
               href={`mailto:${contactDetails.email}`}
@@ -57,7 +38,7 @@ export const Footer: React.FC = () => {
                 rel="noopener noreferrer"
                 className="text-ink hover:text-black underline transition-colors"
               >
-                GitHub ↗
+                GitHub <span className="arrow-diag">↗</span>
               </a>
               <span>·</span>
               <a
@@ -66,7 +47,7 @@ export const Footer: React.FC = () => {
                 rel="noopener noreferrer"
                 className="text-ink hover:text-black underline transition-colors"
               >
-                LinkedIn ↗
+                LinkedIn <span className="arrow-diag">↗</span>
               </a>
               <span>·</span>
               <a

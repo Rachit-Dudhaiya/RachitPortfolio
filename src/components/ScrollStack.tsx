@@ -163,8 +163,8 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
         ? document.documentElement.scrollHeight - window.innerHeight
         : root.scrollHeight - root.clientHeight;
     const writeScroll = (value: number) => {
-      written = value;
       target.scrollTo({ top: value, behavior: 'instant' as ScrollBehavior });
+      written = readScroll();
     };
 
     const write = <T extends string | number>(key: string, value: T, apply: (v: T) => void) => {

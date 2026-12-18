@@ -37,7 +37,7 @@ export default {
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       maxWidth: {
-        site: '1120px',
+        site: '100%',
         book: '1180px',
       },
       borderRadius: {

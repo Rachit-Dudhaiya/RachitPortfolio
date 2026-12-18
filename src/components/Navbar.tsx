@@ -39,7 +39,7 @@ export const Navbar: React.FC = () => {
       className={`w-full border-b border-rule sticky top-0 z-40 transition-all duration-300 ${scrolled ? 'bg-paper/95 backdrop-blur-md shadow-sm' : 'bg-paper'
         }`}
     >
-      <div className="max-w-site mx-auto px-6 sm:px-10 h-[68px] sm:h-[76px] flex items-center justify-between gap-4">
+      <div className="w-full sm:w-[70%] mx-auto px-6 sm:px-0 h-[68px] sm:h-[76px] flex items-center justify-between gap-4">
         {/* Left: Brand Name */}
         <Link
           to="/"

@@ -144,6 +144,18 @@
   color: var(--pencil);
 }
 
+/* Rotate diagonal up-right arrows down to 0deg horizontal on hover */
+.arrow-diag {
+  display: inline-block;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+a:hover .arrow-diag,
+button:hover .arrow-diag,
+.group:hover .arrow-diag {
+  transform: rotate(45deg);
+}
+
 /* Reduced motion override */
 @media (prefers-reduced-motion: reduce) {
 

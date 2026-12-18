@@ -16,9 +16,9 @@ import {
 import { contactDetails } from '../data/projectsData';
 import { useProjects } from '../hooks/useProjects';
 import { PaperStillLife } from '../components/PaperStillLife';
-import { TextLink } from '../components/TextLink';
 import { ImageLightbox } from '../components/ImageLightbox';
 import { ProjectPreviewImage } from '../components/ProjectPreviewImage';
+import { ContactCtaButton } from '../components/ContactCtaButton';
 import ScrollStack, { ScrollStackItem } from '../components/ScrollStack';
 
 const fadeUp = {
@@ -116,16 +116,24 @@ export const HomePage: React.FC = () => {
         { name: 'Express.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg' },
         { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg' },
         { name: 'PHP', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg' },
+        { name: 'Python', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg' },
+        { name: 'Java', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg' },
       ],
     },
     {
-      title: 'Database & Cloud',
+      title: 'Database & Hosting',
       icon: Database,
       items: [
         { name: 'Firebase', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg' },
         { name: 'Supabase', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg' },
         { name: 'MySQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg' },
         { name: 'Vercel', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original.svg' },
+        { name: 'Azure', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azure/azure-original.svg' },
+        { name: 'DigitalOcean', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/digitalocean/digitalocean-original.svg' },
+        {
+          name: 'InfinityFree',
+          icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B4C8C' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z'/%3E%3C/svg%3E",
+        },
       ],
     },
     {
@@ -134,7 +142,7 @@ export const HomePage: React.FC = () => {
       items: [
         { name: 'Flutter', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg' },
         { name: 'Dart', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original.svg' },
-        { name: 'Android Studio', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/androidstudio/androidstudio-original.svg' },
+        { name: 'Kotlin', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg' },
       ],
     },
     {
@@ -144,6 +152,12 @@ export const HomePage: React.FC = () => {
         { name: 'Git', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg' },
         { name: 'GitHub', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg' },
         { name: 'VS Code', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg' },
+        { name: 'Visual Studio', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/visualstudio/visualstudio-original.svg' },
+        { name: 'Android Studio', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/androidstudio/androidstudio-original.svg' },
+        {
+          name: 'Antigravity',
+          icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M12 2L20 20H15.8L12 11.2L8.2 20H4L12 2Z' fill='%23B55436'/%3E%3Ccircle cx='12' cy='16.5' r='2' fill='%23181715'/%3E%3C/svg%3E",
+        },
         { name: 'Figma', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg' },
       ],
     },
@@ -185,7 +199,7 @@ export const HomePage: React.FC = () => {
       {/* =========================================================================
           HERO SECTION
       ========================================================================= */}
-      <section className="min-h-[76vh] flex flex-col justify-center">
+      <section className="min-h-[70vh] flex flex-col justify-center">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left Column (7 cols) */}
           <motion.div
@@ -249,7 +263,7 @@ export const HomePage: React.FC = () => {
                 className="inline-flex items-center gap-1 font-mono text-xs text-pencil hover:text-vermillion underline underline-offset-4 transition-colors px-2 py-2"
               >
                 <span>Resume (PDF)</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <ArrowUpRight className="w-3.5 h-3.5 arrow-diag" />
               </a>
             </motion.div>
 
@@ -265,7 +279,7 @@ export const HomePage: React.FC = () => {
                 className="inline-flex items-center gap-1 text-ink hover:text-vermillion transition-colors font-semibold"
               >
                 <span>GitHub</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <ArrowUpRight className="w-3.5 h-3.5 arrow-diag" />
               </a>
               <span>·</span>
               <a
@@ -275,7 +289,7 @@ export const HomePage: React.FC = () => {
                 className="inline-flex items-center gap-1 text-ink hover:text-vermillion transition-colors font-semibold"
               >
                 <span>LinkedIn</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <ArrowUpRight className="w-3.5 h-3.5 arrow-diag" />
               </a>
               <span className="hidden sm:inline">·</span>
               <span className="hidden sm:inline">Rajkot, Gujarat · 3+ Years Hands-On</span>
@@ -372,7 +386,7 @@ export const HomePage: React.FC = () => {
                 rel="noopener noreferrer"
                 className="text-pencil hover:text-ink underline underline-offset-4"
               >
-                GitHub ↗
+                GitHub <span className="arrow-diag">↗</span>
               </a>
               <a
                 href={contactDetails.linkedin}
@@ -380,7 +394,7 @@ export const HomePage: React.FC = () => {
                 rel="noopener noreferrer"
                 className="text-pencil hover:text-ink underline underline-offset-4"
               >
-                LinkedIn ↗
+                LinkedIn <span className="arrow-diag">↗</span>
               </a>
               <a
                 href="/assets/Rachit_Dudhaiya_Resume.pdf"
@@ -428,6 +442,7 @@ export const HomePage: React.FC = () => {
 
         <ScrollStack
           useWindowScroll
+          smoothScroll={false}
           className="featured-projects-stack"
           itemDistance={80}
           itemStackDistance={22}
@@ -480,7 +495,7 @@ export const HomePage: React.FC = () => {
                         className="btn-solid text-xs min-h-[36px] px-4"
                       >
                         <span>Live Demo</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
+                        <ArrowUpRight className="w-3.5 h-3.5 arrow-diag" />
                       </a>
                     )}
                     {project.githubUrl && (
@@ -491,7 +506,7 @@ export const HomePage: React.FC = () => {
                         className="inline-flex items-center gap-1 px-4 min-h-[36px] rounded-full border border-rule bg-paper text-ink hover:border-ink font-mono text-xs font-medium transition-colors"
                       >
                         <span>Code</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
+                        <ArrowUpRight className="w-3.5 h-3.5 arrow-diag" />
                       </a>
                     )}
                   </div>
@@ -651,29 +666,17 @@ export const HomePage: React.FC = () => {
               Open to software developer roles, engineering internships, and select client projects.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-3">
-              <Link to="/contact" className="btn-solid text-sm">
-                Contact Me →
-              </Link>
+              <ContactCtaButton to="/contact" label="Contact Me" />
               <a
                 href={`mailto:${contactDetails.email}`}
                 className="text-link text-sm font-medium"
               >
-                {contactDetails.email} ↗
+                {contactDetails.email} <span className="arrow-diag">↗</span>
               </a>
             </div>
           </div>
         </div>
       </motion.section>
-
-      {/* Quick Links Row */}
-      <section className="border-t border-rule pt-8 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-pencil">
-        <div>RAJ_IN // 22.3039° N, 70.8022° E</div>
-        <div className="flex gap-4">
-          <TextLink href={contactDetails.github} external>GitHub ↗</TextLink>
-          <TextLink href={contactDetails.linkedin} external>LinkedIn ↗</TextLink>
-          <TextLink href={`tel:${contactDetails.phone}`} external>Phone: {contactDetails.phone}</TextLink>
-        </div>
-      </section>
     </div>
   );
 };
