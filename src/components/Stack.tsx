@@ -1,11 +1,26 @@
 'use client';
 
-import React, { CSSProperties, ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, {
+  CSSProperties,
+  ReactNode,
+  forwardRef,
+  useEffect,
+  useImperativeHandle,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 import { animate, motion, MotionValue, motionValue, useReducedMotion } from 'framer-motion';
 
 import './Stack.css';
 
 export type StackLayout = 'fan' | 'cascade' | 'deck' | 'pile';
+
+export interface StackHandle {
+  next: () => void;
+  prev: () => void;
+  goTo: (index: number) => void;
+}
 
 export interface StackProps {
   cards?: ReactNode[];
@@ -173,27 +188,30 @@ const releaseVelocity = (samples: Array<[number, number, number]>, time: number)
   return [(last[0] - first[0]) / elapsed, (last[1] - first[1]) / elapsed];
 };
 
-export default function Stack({
-  cards,
-  layout = 'fan',
-  visible = 4,
-  spread = 0.5,
-  depth = 0.5,
-  radius = 16,
-  frame = 0,
-  frameColor = '#ffffff',
-  shadow = true,
-  tilt = 30,
-  threshold = 90,
-  speed = 1,
-  sendToBackOnClick = false,
-  autoplay = false,
-  autoplayDelay = 3000,
-  pauseOnHover = false,
-  onChange,
-  className = '',
-  style,
-}: StackProps) {
+const Stack = forwardRef<StackHandle, StackProps>(function Stack(
+  {
+    cards,
+    layout = 'fan',
+    visible = 4,
+    spread = 0.5,
+    depth = 0.5,
+    radius = 16,
+    frame = 0,
+    frameColor = '#ffffff',
+    shadow = true,
+    tilt = 30,
+    threshold = 90,
+    speed = 1,
+    sendToBackOnClick = false,
+    autoplay = false,
+    autoplayDelay = 3000,
+    pauseOnHover = false,
+    onChange,
+    className = '',
+    style,
+  },
+  ref
+) {
   const items =
     cards && cards.length
       ? cards
@@ -650,6 +668,33 @@ export default function Stack({
     return () => window.clearTimeout(timer);
   }, [autoplay, autoplayDelay, pauseOnHover, hovered, dragging, order, count]);
 
+  useImperativeHandle(
+    ref,
+    () => ({
+      next: () => {
+        actionsRef.current?.sendToBack(null);
+      },
+      prev: () => {
+        const current = orderRef.current;
+        if (current.length < 2) return;
+        const last = current[current.length - 1];
+        if (flyingRef.current.has(last)) return;
+        commit([last, ...current.slice(0, -1)]);
+      },
+      goTo: (targetIndex: number) => {
+        const current = orderRef.current;
+        const pos = current.indexOf(targetIndex);
+        if (pos <= 0) return;
+        if (pos === 1) {
+          actionsRef.current?.sendToBack(null);
+          return;
+        }
+        commit([...current.slice(pos), ...current.slice(0, pos)]);
+      },
+    }),
+    []
+  );
+
   useEffect(() => {
     aliveRef.current = true;
     const values = valuesRef.current;
@@ -737,4 +782,6 @@ export default function Stack({
       })}
     </div>
   );
-}
+});
+
+export default Stack;

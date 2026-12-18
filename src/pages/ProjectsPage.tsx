@@ -1,11 +1,13 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useProjects } from '../hooks/useProjects';
 import { ProjectStackCard } from '../components/ProjectStackCard';
 import { ProjectGridCard } from '../components/ProjectGridCard';
-import Stack from '../components/Stack';
+import Stack, { StackHandle } from '../components/Stack';
 
 export const ProjectsPage: React.FC = () => {
   const { projects } = useProjects();
+  const stackRef = useRef<StackHandle>(null);
   const [mobileStackIndex, setMobileStackIndex] = useState(0);
   const [filter, setFilter] = useState<'All' | 'Web' | 'Mobile'>('All');
 
@@ -74,14 +76,15 @@ export const ProjectsPage: React.FC = () => {
               </span>
             </div>
 
-            <div className="pt-14 pb-2">
-              <div className="w-full max-w-[340px] mx-auto h-[448px]">
+            <div className="pt-16 pb-2">
+              <div className="w-full max-w-[340px] mx-auto h-[472px]">
                 <Stack
+                  ref={stackRef}
                   key={`${filter}-${filteredProjects.length}`}
                   layout="deck"
-                  visible={Math.min(4, filteredProjects.length)}
-                  spread={0.55}
-                  depth={0.5}
+                  visible={filteredProjects.length}
+                  spread={filteredProjects.length > 5 ? 0.28 : filteredProjects.length > 4 ? 0.36 : 0.55}
+                  depth={filteredProjects.length > 5 ? 0.32 : filteredProjects.length > 4 ? 0.38 : 0.5}
                   radius={20}
                   shadow={false}
                   tilt={20}
@@ -95,8 +98,48 @@ export const ProjectsPage: React.FC = () => {
               </div>
             </div>
 
+            {filteredProjects.length > 1 && (
+              <div className="flex items-center justify-center gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => stackRef.current?.prev()}
+                  aria-label="Previous project card"
+                  className="w-8 h-8 rounded-full border border-rule bg-paper-deep text-ink hover:border-ink flex items-center justify-center transition-colors"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+
+                <div className="flex items-center gap-1.5">
+                  {filteredProjects.map((project, idx) => {
+                    const active = idx === Math.min(mobileStackIndex, filteredProjects.length - 1);
+                    return (
+                      <button
+                        key={project.slug}
+                        type="button"
+                        onClick={() => stackRef.current?.goTo(idx)}
+                        aria-label={`Show ${project.title}`}
+                        title={project.title}
+                        className={`h-2 rounded-full transition-all ${
+                          active ? 'w-5 bg-vermillion' : 'w-2 bg-rule hover:bg-pencil'
+                        }`}
+                      />
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => stackRef.current?.next()}
+                  aria-label="Next project card"
+                  className="w-8 h-8 rounded-full border border-rule bg-paper-deep text-ink hover:border-ink flex items-center justify-center transition-colors"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+
             <p className="text-center font-mono text-[11px] text-pencil pt-1">
-              Tap, drag, or flick card to cycle projects
+              Tap, drag, or use arrows to cycle projects
             </p>
           </>
         )}

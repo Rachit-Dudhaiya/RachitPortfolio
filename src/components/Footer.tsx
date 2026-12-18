@@ -67,7 +67,7 @@ export const Footer: React.FC = () => {
             © {new Date().getFullYear()} Rachit Dudhaiya. All rights reserved.
           </div>
           <div>
-            Crafted with React, TypeScript & Tailwind CSS · Rajkot, India
+            Rajkot, India
           </div>
         </div>
       </div>

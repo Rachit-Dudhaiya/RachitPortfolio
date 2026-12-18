@@ -17,7 +17,7 @@ export const projectsData: ProjectSpreadData[] = [
   {
     slug: 'a2z-properties',
     year: '2024',
-    spreadNumber: '01 / 05',
+    spreadNumber: '01 / 07',
     stampedDate: '14 APR 2024',
     title: 'A2Z Properties',
     category: 'Real Estate Website',
@@ -82,7 +82,7 @@ export const projectsData: ProjectSpreadData[] = [
   {
     slug: 'attendx',
     year: '2024',
-    spreadNumber: '02 / 05',
+    spreadNumber: '02 / 07',
     stampedDate: '18 MAY 2024',
     title: 'AttendX',
     category: 'Flutter Application',
@@ -147,7 +147,7 @@ export const projectsData: ProjectSpreadData[] = [
   {
     slug: 'panarait',
     year: '2024',
-    spreadNumber: '03 / 05',
+    spreadNumber: '03 / 07',
     stampedDate: '22 JUN 2024',
     title: 'Panarait',
     category: 'Web Application',
@@ -212,7 +212,7 @@ export const projectsData: ProjectSpreadData[] = [
   {
     slug: 'school-management',
     year: '2024',
-    spreadNumber: '04 / 05',
+    spreadNumber: '04 / 07',
     stampedDate: '08 SEP 2024',
     title: 'School Management System (SLMS)',
     category: 'Flutter Mobile App',
@@ -277,7 +277,7 @@ export const projectsData: ProjectSpreadData[] = [
   {
     slug: 'ripal-design-studio',
     year: '2024',
-    spreadNumber: '05 / 05',
+    spreadNumber: '05 / 07',
     stampedDate: '19 NOV 2023',
     title: 'Ripal Design Studio',
     category: 'Flutter Mobile App',
@@ -336,6 +336,136 @@ export const projectsData: ProjectSpreadData[] = [
         'Firebase Authentication secures team member sign-in and studio workspace sessions.',
         'Storage & Firestore rules isolate project blueprints and leave records to authorized staff.',
         'HTTPS/TLS encrypted uploads and metadata sync across mobile and web.'
+      ]
+    }
+  },
+  {
+    slug: 'medicine-assist-ai',
+    year: '2026',
+    spreadNumber: '06 / 07',
+    stampedDate: '2026',
+    title: 'MedicineAssistAI',
+    category: 'AI Healthcare Web Platform',
+    oneLiner: 'Personal AI healthcare assistant built with ASP.NET Web Forms, Master Pages, C#, and Microsoft SQL Server for medication schedules, lab report analysis, and health tracking.',
+    role: 'Full-Stack Developer',
+    team: 'Independent Project',
+    stack: ['ASP.NET Web Forms', 'C#', 'SQL Server', 'Master Pages', 'Azure'],
+    highlightPhrase: 'ASP.NET Web Forms & C# healthcare platform backed by SQL Server',
+    problem: [
+      'Patients juggling multiple prescriptions, lab reports, and daily health readings often rely on scattered notes and paper reports that make tracking trends difficult.',
+      'Users needed a unified web portal with consistent navigation, structured medication schedules, and automated clinical report summaries backed by a reliable relational database.'
+    ],
+    decisions: [
+      {
+        decision: 'Structured the web UI using ASP.NET Web Forms and shared Master Pages.',
+        reason: 'Ensures uniform navigation, responsive layout framing, and reusable page templates across Guest and patient workflows.'
+      },
+      {
+        decision: 'Engineered server-side application logic in C# with Microsoft SQL Server persistence.',
+        reason: 'Provides strongly typed business rules, parameterized database queries, and reliable storage for medications, schedules, and health records.'
+      },
+      {
+        decision: 'Integrated AI-assisted lab report summarization and medication schedule tracking.',
+        reason: 'Surfaces clear medication timings and blood-sugar metric trends cleanly inside a single healthcare dashboard.'
+      }
+    ],
+    processNotes: [
+      { text: 'master pages keep shared layout uniform', arrowDirection: 'down-right', target: 'masterpage' },
+      { text: 'c# code-behind connects to sql server', arrowDirection: 'up-right', target: 'csharp' },
+      { text: 'deployed live on microsoft azure', arrowDirection: 'left', target: 'azure' }
+    ],
+    technicalNote: 'ASP.NET Web Forms + Master Pages with C# backend and Microsoft SQL Server hosted on Azure App Service',
+    outcome: 'Deployed live on Microsoft Azure App Service, helping users organize medications, inspect clinical report insights, and monitor health metrics.',
+    retrospective: [
+      'Adding automated SMS/email reminder notifications for upcoming dose windows would further improve medication adherence.',
+      'Exposing a companion REST API layer alongside Web Forms would simplify future mobile client integration.'
+    ],
+    liveUrl: 'https://app-medassist-prod-hfgrj8.azurewebsites.net/Guest/Home.aspx',
+    githubUrl: 'https://github.com/Rachit-Dudhaiya/MedicineAssistAI',
+    image: '/assets/projects/medicine-assist-ai.jpg',
+    imageCaption: 'MedicineAssistAI home portal showing AI medication scheduling, lab report insights, and blood sugar metrics trend.',
+    completion: 100,
+    performance: {
+      badge: 'Azure Hosted · SQL Server Indexed',
+      summary: 'Server-rendered ASP.NET Web Forms with C# data access and indexed SQL Server queries.',
+      highlights: [
+        'Compiled C# server-side execution handles page rendering and healthcare record lookups smoothly.',
+        'Shared ASP.NET Master Pages keep layout structure consistent across Guest and app views.',
+        'Indexed Microsoft SQL Server tables keep medication and metric queries responsive.'
+      ]
+    },
+    security: {
+      badge: 'Parameterized SQL · Azure HTTPS',
+      summary: 'Server-side C# validation, parameterized SQL Server commands, and Azure TLS transport.',
+      highlights: [
+        'Parameterized ADO.NET / SQL Server commands protect against SQL injection.',
+        'ASP.NET server-side validation and ViewState verification safeguard form postbacks.',
+        'HTTPS/TLS enforced across Azure App Service endpoints.'
+      ]
+    }
+  },
+  {
+    slug: 'signnode-together',
+    year: '2026',
+    spreadNumber: '07 / 07',
+    stampedDate: '2026',
+    title: 'SignNodeTogether',
+    category: 'AI Web Application',
+    oneLiner: 'AI-driven Indian Sign Language (ISL) learning and gesture detection platform built with React, Python, and an Express.js server for accessible communication and ISL lessons.',
+    role: 'Full-Stack Developer',
+    team: 'Collaborative Project',
+    stack: ['React', 'Python', 'Express.js', 'TensorFlow', 'Tailwind CSS', 'Vercel'],
+    highlightPhrase: 'AI Indian Sign Language detection powered by Python, Express.js & React',
+    problem: [
+      'New learners and hearing-impaired communities often lack accessible, interactive tools to practice fundamental Indian Sign Language (ISL) gestures with real-time visual feedback.',
+      'Traditional static video tutorials offer no way to test hand signs directly in the browser or track lesson mastery across greetings and everyday phrases.'
+    ],
+    decisions: [
+      {
+        decision: 'Built an interactive in-browser ISL detection tool backed by Python ML services and an Express.js server.',
+        reason: 'Connects the responsive React frontend to fast API routes and Python sign-language recognition pipelines.'
+      },
+      {
+        decision: 'Structured progressive ISL learning modules covering fundamentals like greetings and emergency signs.',
+        reason: 'Tracks mastery progress cleanly via Express.js server endpoints while making beginner lessons easy to browse.'
+      },
+      {
+        decision: 'Engineered a responsive React & Tailwind CSS frontend deployed on Vercel.',
+        reason: 'Provides fast asset delivery, clear visual hand-sign references, and low-latency UI transitions across desktop and mobile.'
+      }
+    ],
+    processNotes: [
+      { text: 'python & express.js server api pipeline', arrowDirection: 'down-right', target: 'backend' },
+      { text: 'guided isl basics & mastery lessons', arrowDirection: 'up-right', target: 'lessons' },
+      { text: 'deployed live on vercel edge', arrowDirection: 'left', target: 'vercel' }
+    ],
+    technicalNote: 'React frontend on Vercel connected to a Python + Express.js backend server for ISL gesture detection & lessons',
+    outcome: 'Live at signnodetogether-frontend.vercel.app, helping learners explore Indian Sign Language basics and test ISL detection directly in the browser.',
+    retrospective: [
+      'Expanding multi-word sentence translation would make live two-way ISL conversations even smoother.',
+      'Adding downloadable offline practice decks would support low-bandwidth classrooms.'
+    ],
+    liveUrl: 'https://signnodetogether-frontend.vercel.app/',
+    githubUrl: 'https://github.com/Rachit-Dudhaiya/SignNodeTogether',
+    image: '/assets/projects/signnode-together.jpg',
+    imageCaption: 'SignNodeTogether live platform featuring Indian Sign Language AI detection and interactive ISL Basics lessons.',
+    completion: 100,
+    performance: {
+      badge: 'Vercel Edge · Browser Inference',
+      summary: 'Fast React interface paired with client-side browser detection for responsive feedback.',
+      highlights: [
+        'In-browser ISL gesture recognition eliminates server upload delays during live detection.',
+        'Responsive lesson grid with instant category navigation across desktop and phone.',
+        'Global edge asset delivery via Vercel keeps initial load snappy.'
+      ]
+    },
+    security: {
+      badge: 'Local Camera Processing · HTTPS',
+      summary: 'Browser-side camera processing over HTTPS protects learner privacy.',
+      highlights: [
+        'Webcam frames for sign detection are processed directly in the browser session.',
+        'HTTPS/TLS enforced across Vercel frontend hosting and authentication routes.',
+        'Scoped user sign-in guards personal lesson mastery progress.'
       ]
     }
   }
