@@ -351,8 +351,8 @@ export const AdminPage: React.FC = () => {
               {session.storageMode === 'kv'
                 ? 'Persistent Cloud KV'
                 : session.storageMode === 'vercel-tmp'
-                ? 'Vercel Ephemeral (/tmp — add KV_REST_API_URL for permanent cloud sync)'
-                : 'Local JSON Store (data/custom-projects.json)'}
+                  ? 'Vercel Ephemeral (/tmp — add KV_REST_API_URL for permanent cloud sync)'
+                  : 'Local JSON Store (data/custom-projects.json)'}
             </strong>
           </p>
         </div>
@@ -561,8 +561,8 @@ export const AdminPage: React.FC = () => {
               {saving
                 ? 'Saving...'
                 : editingSlug
-                ? 'Save Changes →'
-                : 'Publish Project to Portfolio →'}
+                  ? 'Save Changes →'
+                  : 'Publish Project to Portfolio →'}
             </button>
           </form>
         </div>
@@ -585,11 +585,10 @@ export const AdminPage: React.FC = () => {
               return (
                 <div
                   key={proj.slug}
-                  className={`p-4 border rounded-[14px] flex items-start justify-between gap-3 transition-colors ${
-                    isSelected
+                  className={`p-4 border rounded-[14px] flex items-start justify-between gap-3 transition-colors ${isSelected
                       ? 'bg-linen-soft border-ink shadow-xs'
                       : 'bg-paper-deep border-rule hover:border-ink/40'
-                  }`}
+                    }`}
                 >
                   <div className="flex items-start gap-3 min-w-0">
                     <img

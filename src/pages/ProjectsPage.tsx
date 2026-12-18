@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowUpRight, Maximize2 } from 'lucide-react';
+import { Layers } from 'lucide-react';
 import { useProjects } from '../hooks/useProjects';
 import { ImageLightbox } from '../components/ImageLightbox';
+import { ProjectStackModal } from '../components/ProjectStackModal';
+import { ProjectStackCard } from '../components/ProjectStackCard';
+import { ProjectGridCard } from '../components/ProjectGridCard';
+import Stack from '../components/Stack';
 
 export const ProjectsPage: React.FC = () => {
   const { projects } = useProjects();
@@ -11,6 +14,8 @@ export const ProjectsPage: React.FC = () => {
     alt: string;
     caption?: string;
   } | null>(null);
+  const [stackModalIndex, setStackModalIndex] = useState<number | null>(null);
+  const [mobileStackIndex, setMobileStackIndex] = useState(0);
   const [filter, setFilter] = useState<'All' | 'Web' | 'Mobile'>('All');
 
   const filteredProjects = projects.filter((p) => {
@@ -30,130 +35,116 @@ export const ProjectsPage: React.FC = () => {
         />
       )}
 
-      {/* Minimal Header & Filter Pills */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-rule pb-8">
-        <div className="space-y-2 max-w-xl">
-          <span className="mono-label text-vermillion font-semibold block">
-            // SELECTED WORK
-          </span>
-          <h1 className="font-display font-bold text-[36px] sm:text-[50px] leading-none tracking-tight text-ink">
-            Projects
-          </h1>
-          <p className="text-[16px] text-pencil leading-relaxed pt-1">
-            A curated index of live web platforms and mobile applications.
-          </p>
+      {stackModalIndex !== null && (
+        <ProjectStackModal
+          projects={projects}
+          initialIndex={stackModalIndex}
+          onClose={() => setStackModalIndex(null)}
+        />
+      )}
+
+      {/* Minimal Header & Centered Filter Pills */}
+      <div className="space-y-8 border-b border-rule pb-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-2 max-w-xl">
+            <span className="mono-label text-vermillion font-semibold block">
+              // SELECTED WORK
+            </span>
+            <h1 className="font-display font-bold text-[36px] sm:text-[50px] leading-none tracking-tight text-ink">
+              Projects
+            </h1>
+            <p className="text-[16px] text-pencil leading-relaxed pt-1">
+              A curated index of live web platforms and mobile applications.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setStackModalIndex(0)}
+            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-rule bg-paper-deep hover:border-ink hover:bg-linen-soft font-mono text-xs font-semibold text-ink transition-colors cursor-pointer self-start sm:self-auto"
+          >
+            <Layers className="w-3.5 h-3.5 text-vermillion" />
+            <span>Stack View ({projects.length})</span>
+          </button>
         </div>
 
-        {/* Category Filter Pills */}
-        <div className="flex items-center gap-2 bg-paper-deep p-1.5 rounded-full border border-rule self-start sm:self-auto">
+        {/* Centered Category Filter Pills */}
+        <div className="flex flex-wrap items-center justify-center gap-2.5">
           {(['All', 'Web', 'Mobile'] as const).map((tab) => {
             const active = filter === tab;
             return (
               <button
                 key={tab}
-                onClick={() => setFilter(tab)}
-                className={`px-4 py-1.5 rounded-full font-mono text-xs font-medium transition-all duration-150 cursor-pointer ${
+                onClick={() => {
+                  setFilter(tab);
+                  setMobileStackIndex(0);
+                }}
+                className={`px-5 py-2 rounded-full text-xs font-medium border transition-all duration-150 cursor-pointer ${
                   active
-                    ? 'bg-ink text-paper shadow-xs'
-                    : 'text-pencil hover:text-ink hover:bg-dust-muted/60'
+                    ? 'bg-ink text-paper border-ink shadow-xs'
+                    : 'bg-paper-deep text-pencil border-rule hover:text-ink hover:border-ink/40'
                 }`}
               >
-                {tab}
+                {tab === 'All' ? 'All Projects' : tab === 'Web' ? 'Web Platforms' : 'Mobile Apps'}
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Minimal Project Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {filteredProjects.map((project, idx) => (
-          <motion.article
-            key={project.slug}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, delay: idx * 0.05 }}
-            className="group flex flex-col justify-between bg-paper-deep border border-rule rounded-[16px] p-5 sm:p-6 hover:border-ink/40 hover:bg-linen-soft/75 hover:shadow-page transition-all duration-300"
-          >
-            <div className="space-y-5">
-              {/* Real Project Screenshot Preview */}
-              <div
-                onClick={() =>
-                  setActiveLightbox({
-                    src: project.image,
-                    alt: project.title,
-                    caption: project.imageCaption,
-                  })
-                }
-                className="relative aspect-[16/10] rounded-[10px] overflow-hidden bg-linen-alt border border-rule cursor-zoom-in"
-              >
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
-                  loading="lazy"
+      {/* Mobile Default View: Interactive Stack */}
+      <div className="sm:hidden -mx-6 px-6 overflow-x-clip py-2 space-y-4">
+        {filteredProjects.length > 0 && (
+          <>
+            <div className="flex items-center justify-between font-mono text-xs text-pencil px-1">
+              <span>
+                <strong className="text-ink">
+                  {String(Math.min(mobileStackIndex, filteredProjects.length - 1) + 1).padStart(2, '0')}
+                </strong>{' '}
+                / {String(filteredProjects.length).padStart(2, '0')}
+              </span>
+              <span className="truncate max-w-[200px] text-ink font-medium">
+                {filteredProjects[Math.min(mobileStackIndex, filteredProjects.length - 1)]?.title}
+              </span>
+            </div>
+
+            <div className="pt-14 pb-2">
+              <div className="w-full max-w-[340px] mx-auto h-[448px]">
+                <Stack
+                  key={`${filter}-${filteredProjects.length}`}
+                  layout="deck"
+                  visible={Math.min(4, filteredProjects.length)}
+                  spread={0.55}
+                  depth={0.5}
+                  radius={20}
+                  shadow={false}
+                  tilt={20}
+                  threshold={75}
+                  sendToBackOnClick
+                  onChange={setMobileStackIndex}
+                  cards={filteredProjects.map((project, idx) => (
+                    <ProjectStackCard key={project.slug} project={project} index={idx} />
+                  ))}
                 />
-                <div className="absolute top-3 right-3 p-2 rounded-full bg-paper/90 border border-rule text-ink opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-xs">
-                  <Maximize2 className="w-3.5 h-3.5" />
-                </div>
-              </div>
-
-              {/* Minimal Meta + Title + Concise 1-Line Summary */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-between font-mono text-[11px] text-pencil">
-                  <span>0{idx + 1} · {project.category}</span>
-                  <span>{project.year}</span>
-                </div>
-
-                <h2 className="font-display font-bold text-[22px] sm:text-[25px] text-ink leading-tight">
-                  {project.title}
-                </h2>
-
-                <p className="text-[14.5px] text-pencil leading-relaxed line-clamp-2">
-                  {project.oneLiner}
-                </p>
               </div>
             </div>
 
-            {/* Minimal Tech Pills & Links */}
-            <div className="pt-5 mt-5 border-t border-rule space-y-4">
-              <div className="flex flex-wrap gap-1.5">
-                {project.stack.slice(0, 4).map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2.5 py-0.5 bg-paper border border-rule rounded-full font-mono text-[11px] text-ink"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
+            <p className="text-center font-mono text-[11px] text-pencil pt-1">
+              Tap, drag, or flick card to cycle projects
+            </p>
+          </>
+        )}
+      </div>
 
-              <div className="flex items-center gap-3 pt-1">
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-solid text-xs min-h-[34px] px-4"
-                  >
-                    <span>Live Demo</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                )}
-                {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 px-4 min-h-[34px] rounded-full border border-rule bg-paper text-ink hover:border-ink font-mono text-xs font-medium transition-colors"
-                  >
-                    <span>Code</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                )}
-              </div>
-            </div>
-          </motion.article>
+      {/* Desktop / Tablet Grid View (3 columns x N rows on PC) */}
+      <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {filteredProjects.map((project, idx) => (
+          <ProjectGridCard
+            key={project.slug}
+            project={project}
+            index={idx}
+            onPreview={setActiveLightbox}
+          />
         ))}
       </div>
     </div>

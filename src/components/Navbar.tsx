@@ -36,21 +36,21 @@ export const Navbar: React.FC = () => {
 
   return (
     <header
-      className={`w-full border-b border-rule sticky top-0 z-40 transition-all duration-300 ${scrolled ? 'bg-paper/90 backdrop-blur-md shadow-xs' : 'bg-paper'
+      className={`w-full border-b border-rule sticky top-0 z-40 transition-all duration-300 ${scrolled ? 'bg-paper/95 backdrop-blur-md shadow-sm' : 'bg-paper'
         }`}
     >
-      <div className="max-w-site mx-auto px-6 sm:px-10 h-16 flex items-center justify-between">
+      <div className="max-w-site mx-auto px-6 sm:px-10 h-[68px] sm:h-[76px] flex items-center justify-between gap-4">
         {/* Left: Brand Name */}
         <Link
           to="/"
           onClick={() => setMobileMenuOpen(false)}
-          className="font-display font-extrabold text-[19px] sm:text-[21px] tracking-tight text-ink no-underline hover:text-vermillion transition-colors duration-micro shrink-0"
+          className="font-sans font-extrabold text-[20px] sm:text-[22px] md:text-[24px] leading-none tracking-[-0.02em] text-ink no-underline hover:text-vermillion transition-colors duration-micro shrink-0 whitespace-nowrap"
         >
-          Rachit Dudhaiya
+          {contactDetails.name}
         </Link>
 
         {/* Middle: Navigation Links */}
-        <nav aria-label="Main Navigation" className="hidden sm:flex items-center gap-8">
+        <nav aria-label="Main Navigation" className="hidden sm:flex items-center gap-6 md:gap-8">
           {navLinks.map((item) => (
             <Link
               key={item.href}

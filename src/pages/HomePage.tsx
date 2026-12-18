@@ -18,6 +18,7 @@ import { useProjects } from '../hooks/useProjects';
 import { PaperStillLife } from '../components/PaperStillLife';
 import { TextLink } from '../components/TextLink';
 import { ImageLightbox } from '../components/ImageLightbox';
+import ScrollStack, { ScrollStackItem } from '../components/ScrollStack';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -197,8 +198,13 @@ export const HomePage: React.FC = () => {
           >
             {/* Oversized Expressive Typography + Serif Italic */}
             <motion.div variants={fadeUp} className="space-y-2.5">
-              <p className="font-serif italic text-[24px] sm:text-[28px] text-pencil">
-                Hi, I&apos;m <span className="text-ink not-italic font-semibold">Rachit Dudhaiya</span>.
+              <p className="flex flex-wrap items-baseline gap-x-2 leading-tight">
+                <span className="font-serif italic text-[26px] sm:text-[30px] text-pencil">
+                  Hi, I&apos;m
+                </span>
+                <span className="font-sans font-bold text-[22px] sm:text-[26px] tracking-[-0.02em] text-ink">
+                  Rachit Dudhaiya<span className="text-vermillion">.</span>
+                </span>
               </p>
               <h1 className="text-[38px] sm:text-[54px] md:text-[62px] font-semibold leading-[1.02] tracking-tight text-ink">
                 I Build Digital Experiences That Matter<span className="text-vermillion">.</span>
@@ -388,17 +394,19 @@ export const HomePage: React.FC = () => {
       </motion.section>
 
       {/* =========================================================================
-          SELECTED PROJECTS PREVIEW
+          SELECTED PROJECTS PREVIEW (ScrollStack)
       ========================================================================= */}
-      <motion.section
+      <section
         id="featured-projects"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.05 }}
-        variants={fadeUp}
-        className="border-t border-rule pt-16 sm:pt-20 scroll-mt-16"
+        className="border-t border-rule pt-16 sm:pt-20 scroll-mt-20"
       >
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.05 }}
+          variants={fadeUp}
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10"
+        >
           <div>
             <span className="mono-label text-vermillion font-bold block mb-1">// 02. SELECTED WORK</span>
             <h2 className="text-[28px] sm:text-[36px] font-semibold text-ink">
@@ -415,18 +423,21 @@ export const HomePage: React.FC = () => {
           >
             All Projects ({projects.length}) →
           </Link>
-        </div>
+        </motion.div>
 
-        <div className="space-y-8">
+        <ScrollStack
+          useWindowScroll
+          className="featured-projects-stack"
+          itemDistance={80}
+          itemStackDistance={22}
+          stackPosition="13%"
+          itemScale={0.04}
+          baseScale={0.88}
+          dimAmount={0.14}
+          holdDistance={140}
+        >
           {featuredProjects.map((project, idx) => (
-            <motion.article
-              key={project.slug}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.05 }}
-              transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className="group border border-rule bg-paper-deep p-5 sm:p-7 rounded-[16px] hover:border-ink/40 hover:bg-linen-soft/80 hover:shadow-page transition-all duration-300"
-            >
+            <ScrollStackItem key={project.slug} itemClassName="group">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 {/* Asymmetrical Left/Right alternation on desktop */}
                 <div className={`lg:col-span-6 space-y-4 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
@@ -508,10 +519,10 @@ export const HomePage: React.FC = () => {
                   </div>
                 </div>
               </div>
-            </motion.article>
+            </ScrollStackItem>
           ))}
-        </div>
-      </motion.section>
+        </ScrollStack>
+      </section>
 
       {/* =========================================================================
           INTERACTIVE SKILLS SECTION (6 Groups with Icons)

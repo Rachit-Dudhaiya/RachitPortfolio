@@ -109,7 +109,7 @@ export const AboutPage: React.FC = () => {
             <div className="relative group max-w-[280px] w-full">
               {/* Washi tape accent */}
               <div className="absolute -top-3 left-6 w-28 h-6 bg-[#ecdcc6] border border-[#d2bf9f] opacity-85 rotate-[-2.5deg] shadow-xs z-10 pointer-events-none" />
-              
+
               <div className="border-2 border-paper-deep bg-paper p-3 shadow-md space-y-3">
                 <div className="aspect-[3/4] overflow-hidden border border-rule bg-paper-deep">
                   <img
@@ -118,7 +118,7 @@ export const AboutPage: React.FC = () => {
                     className="w-full h-full object-cover object-top filter grayscale hover:grayscale-0 transition-all duration-300"
                   />
                 </div>
-                
+
                 <div className="text-center pt-1 border-t border-rule font-mono text-xs">
                   <p className="font-sans font-semibold text-ink text-sm">
                     {contactDetails.name}
@@ -246,9 +246,8 @@ export const AboutPage: React.FC = () => {
           {whatIDo.map((item, idx) => (
             <div
               key={idx}
-              className={`p-6 bg-paper-deep border border-rule rounded-[16px] hover:border-ink/40 hover:shadow-page transition-all space-y-3 ${
-                idx === whatIDo.length - 1 ? 'md:col-span-2' : ''
-              }`}
+              className={`p-6 bg-paper-deep border border-rule rounded-[16px] hover:border-ink/40 hover:shadow-page transition-all space-y-3 ${idx === whatIDo.length - 1 ? 'md:col-span-2' : ''
+                }`}
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs font-bold text-vermillion">
