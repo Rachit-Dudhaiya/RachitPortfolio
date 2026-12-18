@@ -28,6 +28,16 @@ export const ContactPage: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
+  const [showMailFallback, setShowMailFallback] = useState(false);
+
+  const buildMailtoHref = () => {
+    const senderName = formData.name.trim() || 'Visitor';
+    const subject = encodeURIComponent(`Project Inquiry from ${senderName}`);
+    const body = encodeURIComponent(
+      `Name: ${senderName}\nEmail: ${formData.email.trim()}\n\nMessage:\n${formData.message.trim()}`
+    );
+    return `mailto:${contactDetails.email}?subject=${subject}&body=${body}`;
+  };
 
   const fireCelebrateBurst = () => {
     if (prefersReducedMotion) return;
@@ -51,41 +61,73 @@ export const ContactPage: React.FC = () => {
     });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+    const senderName = formData.name.trim();
+    const senderEmail = formData.email.trim();
+    const senderMessage = formData.message.trim();
+
+    if (!senderName || !senderEmail || !senderMessage) {
       setError('Please complete all fields.');
+      setShowMailFallback(false);
       return;
     }
 
-    if (!formData.email.includes('@') || !formData.email.includes('.')) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(senderEmail)) {
       setError('Please enter a valid email.');
+      setShowMailFallback(false);
       return;
     }
 
     setError('');
+    setShowMailFallback(false);
     setIsLoading(true);
+    const startedAt = Date.now();
 
-    const senderName = formData.name.trim();
-    const subject = encodeURIComponent(`Project Inquiry from ${senderName}`);
-    const body = encodeURIComponent(
-      `Name: ${senderName}\nEmail: ${formData.email.trim()}\n\nMessage:\n${formData.message.trim()}`
-    );
-    const mailtoHref = `mailto:${contactDetails.email}?subject=${subject}&body=${body}`;
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: senderName,
+          email: senderEmail,
+          message: senderMessage,
+        }),
+      });
 
-    setTimeout(() => {
-      setIsLoading(false);
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+        configured?: boolean;
+      };
+
+      const remaining = Math.max(0, 620 - (Date.now() - startedAt));
+      if (remaining > 0) {
+        await new Promise((resolve) => setTimeout(resolve, remaining));
+      }
+
+      if (!res.ok) {
+        setError(data.error || 'Could not send message right now.');
+        setShowMailFallback(data.configured === false || res.status >= 500);
+        return;
+      }
+
       setSubmittedName(senderName);
       setSubmitted(true);
       fireCelebrateBurst();
-      window.location.href = mailtoHref;
-    }, 650);
+    } catch {
+      setError('Network error while sending message.');
+      setShowMailFallback(true);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleReset = () => {
     setSubmitted(false);
     setError('');
+    setShowMailFallback(false);
     setFormData({ name: '', email: '', message: '' });
   };
 
@@ -191,7 +233,7 @@ export const ContactPage: React.FC = () => {
                     animate={{ opacity: 1, scale: 1, rotate: -2 }}
                     transition={{ type: 'spring', stiffness: 360, damping: 22, delay: 0.25 }}
                   >
-                    <span className="ink-stamp">DISPATCHED</span>
+                    <span className="ink-stamp">SAVED TO SHEET</span>
                   </motion.div>
 
                   <motion.div
@@ -204,8 +246,8 @@ export const ContactPage: React.FC = () => {
                       Thanks, {submittedName}.
                     </h2>
                     <p className="text-sm text-pencil max-w-xs mx-auto leading-relaxed">
-                      Mail draft ready for{' '}
-                      <span className="text-ink font-medium">{contactDetails.email}</span>.
+                      Your message has been received. I&apos;ll reply soon at{' '}
+                      <span className="text-ink font-medium">{formData.email.trim()}</span>.
                     </p>
                   </motion.div>
 
@@ -239,9 +281,17 @@ export const ContactPage: React.FC = () => {
                     <motion.div
                       initial={{ opacity: 0, y: -6 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="p-2.5 bg-[#FFF1F0] border border-[#FFA39E] rounded-[10px] text-xs font-mono text-[#CF1322]"
+                      className="p-3 bg-[#FFF1F0] border border-[#FFA39E] rounded-[10px] text-xs font-mono text-[#CF1322] space-y-1.5"
                     >
-                      {error}
+                      <p>{error}</p>
+                      {showMailFallback && (
+                        <a
+                          href={buildMailtoHref()}
+                          className="inline-block underline font-semibold text-ink hover:text-vermillion"
+                        >
+                          Send via email app instead →
+                        </a>
+                      )}
                     </motion.div>
                   )}
 

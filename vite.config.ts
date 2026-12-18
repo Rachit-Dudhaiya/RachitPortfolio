@@ -21,6 +21,7 @@ function localVercelApiPlugin(): Plugin {
         else if (urlPath === '/api/auth/logout') modulePath = '/api/auth/logout.ts';
         else if (urlPath === '/api/auth/session') modulePath = '/api/auth/session.ts';
         else if (urlPath === '/api/projects') modulePath = '/api/projects.ts';
+        else if (urlPath === '/api/contact') modulePath = '/api/contact.ts';
 
         if (!modulePath) {
           next();
